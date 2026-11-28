@@ -1,0 +1,70 @@
+{% if not items %}
+  <p class="empty">No postings match those filters. Try widening the date window or clearing the workplace filter. Most Greenhouse boards never state one.</p>
+{% else %}
+<p class="resultcount">
+  Found <b>{{ "{:,}".format(total) }}</b> job{{ '' if total == 1 else 's' }} matching your criteria
+  {% if capped %}<span class="muted">&middot; showing the first {{ "{:,}".format(shown) }}. Raise "Max results" to see more</span>{% endif %}
+  {% if scored %}<span class="muted">&middot; {{ sort_summary | safe }}</span>{% endif %}
+</p>
+{% if scored or fit_top %}
+<details class="fit-glossary">
+  <summary>What these labels mean</summary>
+  <dl>
+    {% for key in ('keywords', 'preliminary', 'verified', 'good_fit', 'needs_review', 'stretch', 'not_fit') %}
+    <div><dt>{{ fit_terms[key][0] }}</dt><dd>{{ fit_terms[key][1] }}</dd></div>
+    {% endfor %}
+  </dl>
+</details>
+{% endif %}
+{% if low_confidence %}
+<p class="notice">No strong matches here. Even the closest role overlaps your resume only weakly. The ranking is still
+  useful for ordering these results, but treat the scores as relative. Widening the keywords, or
+  checking that your resume text loaded fully, usually helps.</p>
+{% endif %}
+{% if fit_state and fit_state != 'ready' %}<p class="notice fit-state" data-fit-state="{{ fit_state }}" role="status">{{ fit_state_text.get(fit_state, '') }}</p>
+{% else %}<p class="notice fit-state" data-fit-state="" role="status" hidden></p>{% endif %}
+<ul class="joblist"{% if ai_poll %} data-ai-poll="{{ (items[:fit_top_n] | map(attribute='row') | map(attribute='id') | join(',')) }}"{% endif %}>
+{% for item in items %}
+  {% set job = item.row %}
+  {% set posting_id = job['id'] %}
+  {% set downloaded = job['id'] in downloaded_ids %}
+  <li class="job{{ ' downloaded' if downloaded else '' }}" data-id="{{ job['id'] }}">
+    <input class="jobcheck" type="checkbox" name="ids" value="{{ job['id'] }}" aria-label="Select {{ job['title'] }}">
+    <div class="jobmain">
+      <div class="jobhead">
+        <button type="button" class="jobtitle" data-detail="{{ job['id'] }}">{{ job['title'] or 'Untitled role' }}</button>
+        {% if scored and item.score is not none %}
+        <span class="score {{ item.band }}" title="{{ fit_terms.keywords[1] }}">Keywords {{ item.score }}</span>
+        {% endif %}
+        {% set cf = fit_top.get(job['id']) if fit_top else none %}
+        {% set a = ai_top.get(job['id']) if ai_top else none %}
+        <span class="aichip" data-ai-id="{{ job['id'] }}">{% include "_fit_chips.html" %}</span>
+      </div>
+      <div class="jobmeta">
+        <b>{{ job['company_name'] or job['board_token'] }}</b>
+        <span>{{ job['locations'] | locs or 'location not stated' }}</span>
+        {% if job['workplace_type'] %}<span class="tag {{ job['workplace_type'] }}">{{ job['workplace_type'] }}</span>{% endif %}
+        {% if job['employment_type'] %}<span class="tag">{{ job['employment_type'] }}</span>{% endif %}
+        {% if job['compensation'] %}<span class="tag comp" title="{{ job['compensation'] }}">{{ job['compensation'][:42] }}{% if job['compensation']|length > 42 %}&hellip;{% endif %}</span>{% endif %}
+        {% for bit, label in wa_labels(job['work_auth']) %}<span class="tag wa wa-{{ bit }}" title="Read from the job description">{{ label }}</span>{% endfor %}
+        {% if job['status'] != 'open' %}<span class="tag closed">closed</span>{% endif %}
+        {% if similar_only and job['id'] in similar_only %}<span class="tag similar" title="Shown because this job title means nearly the same as your keywords, not because it contains them">Similar title</span>{% endif %}
+        {% if fk_status and fk_status.get(job['id']) %}<span class="tag fk-status fk-status--{{ fk_status[job['id']] }}" title="Status in Tailorbird, updated automatically">{{ fk_labels[fk_status[job['id']]] }}</span>{% endif %}
+        {% if job['dupe_count'] and job['dupe_count'] > 1 %}
+        <span class="tag dupe" title="This role is posted separately for each of these locations - showing the most recent one">+{{ "{:,}".format(job['dupe_count'] - 1) }} other location{{ '' if job['dupe_count'] == 2 else 's' }}</span>
+        {% endif %}
+      </div>
+      <div class="jobfoot">
+        <span class="muted">{{ job['posted_at'] | ago }} &middot; {{ job['source_ats'] }}</span>
+        {% if scored and item.matched %}
+        <span class="terms">matched: {{ item.matched[:6] | join(', ') }}</span>
+        {% endif %}
+        {% include "_download_button.html" with context %}
+        {% include "_tailor_button.html" with context %}
+        <a class="applylink" href="{{ job['apply_url'] or job['canonical_url'] }}" target="_blank" rel="noopener">Apply &rarr;</a>
+      </div>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}

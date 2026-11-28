@@ -1,0 +1,38 @@
+{% set path = request.url.path %}
+{#- A mobile QA pass found this nav completely unreachable on a phone:
+    .nav-links goes display:none below 860px (see style.css) with nothing
+    replacing it, so Jobs/My Downloads/Account/Help/Admin/Requests could
+    only be reached by typing a URL.
+
+    This used to be a <details>/<summary> disclosure instead of the
+    checkbox below - correct native semantics for free, no JS - but it
+    broke the nav on DESKTOP too: a <details> element hides its non-
+    summary content whenever the `open` attribute is absent, and that
+    turned out NOT to be an ordinary, overridable CSS rule in the browser
+    that was actually used to view the page - style.css's own
+    `.nav-links{display:flex}` never got a chance to win, so the whole nav
+    vanished above 860px as well, confirmed by a real screenshot. The
+    checkbox-driven toggle below has no native show/hide behavior to fight
+    at all: .nav-links's visibility is entirely decided by ordinary CSS
+    rules keyed off :checked, the same cascade every other rule in this
+    file already goes through. -#}
+<input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+<label for="nav-toggle" class="nav-drawer-toggle" aria-label="Menu">&#9776; Menu</label>
+<nav class="nav-links">
+  <a href="/jobs" class="{{ 'active' if path == '/jobs' else '' }}">Jobs</a>
+  <a href="/fit" class="{{ 'active' if path == '/fit' else '' }}">Fit check</a>
+  <a href="/downloads" class="{{ 'active' if path == '/downloads' else '' }}">My Downloads</a>
+  <a href="/account" class="{{ 'active' if path == '/account' else '' }}">Account</a>
+  {#- App switcher: the Flockara workspace and Tailorbird. With Flockara sign on,
+      /sso/tailorbird drops a signed in person straight on their dashboard;
+      otherwise Tailorbird's own sign in page offers both ways in. -#}
+  {% if fk_workspace(request) %}<a href="{{ flockara_origin }}/workspace">Workspace</a>
+  <a href="{{ flockara_origin }}/{{ 'sso/tailorbird' if session and session.get('via') else 'tailorbird/account' }}">Tailorbird</a>
+  {% else %}<a href="{{ flockara_origin }}/tailorbird/account">Tailorbird</a>{% endif %}
+  <a href="/help" class="{{ 'active' if path == '/help' else '' }}">Help</a>
+  {% if session.is_admin %}
+  {% set pending = pending_request_count() %}
+  <a href="/admin/users" class="{{ 'active' if path == '/admin/users' else '' }}">Admin</a>
+  <a href="/admin/requests" class="{{ 'active' if path == '/admin/requests' else '' }}">Requests{% if pending %} <span class="nav-count" title="{{ pending }} account request{{ '' if pending == 1 else 's' }} awaiting review">{{ pending }}</span>{% endif %}</a>
+  {% endif %}
+</nav>

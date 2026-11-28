@@ -1,0 +1,17 @@
+# --- core: sync + discovery need only these two ---
+httpx>=0.28,<0.29          # the one HTTP dependency - shared client for every connector
+python-dotenv>=1.0.0       # .env loading, same pattern as tailorbird-web
+
+# --- dashboard (`manage.sh web`) ---
+# The CLI (discover / sync / purge / maintenance) runs fine without these, so a
+# headless box that only feeds the database can skip them.
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+jinja2>=3.1.0
+python-multipart>=0.0.9    # resume file uploads
+pypdf>=4.0.0               # optional: PDF resumes; .txt/.docx work without it
+fastembed>=0.8,<0.9        # optional: "similar job titles" search (semantic.py). A small
+                           # local model, no API; without it search is keyword only
+
+# stdlib does the rest: sqlite3 (WAL store), argparse (CLI), zipfile (exports),
+# json, hashlib, logging.

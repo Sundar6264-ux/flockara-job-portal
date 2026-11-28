@@ -1,0 +1,26 @@
+<div class="drawer-body">
+  <h2>{{ job['title'] or 'Untitled role' }}</h2>
+  <p class="drawer-company">{{ job['company_name'] or job['board_token'] }}</p>
+  <dl class="facts">
+    <dt>Location</dt><dd>{{ job['locations'] | locs or 'not stated' }}</dd>
+    {% if job['workplace_type'] %}<dt>Workplace</dt><dd>{{ job['workplace_type'] }}</dd>{% endif %}
+    {% if job['employment_type'] %}<dt>Type</dt><dd>{{ job['employment_type'] }}</dd>{% endif %}
+    {% if job['compensation'] %}<dt>Compensation</dt><dd>{{ job['compensation'] }}</dd>{% endif %}
+    {% if job['team'] or job['department'] %}<dt>Team</dt><dd>{{ job['team'] or job['department'] }}</dd>{% endif %}
+    <dt>Posted</dt><dd>{{ job['posted_at'] | ago }} ({{ (job['posted_at'] or '')[:10] or 'unknown' }})</dd>
+    <dt>Source</dt><dd>{{ job['source_ats'] }} &middot; {{ job['board_token'] }}</dd>
+    <dt>Status</dt><dd>{{ job['status'] }}</dd>
+    {% set wa = wa_labels(job['work_auth']) %}
+    {% if wa %}<dt>Work authorization</dt><dd>{% for bit, label in wa %}<span class="tag wa wa-{{ bit }}">{{ label }}</span> {% endfor %}<span class="muted small">read from the description</span></dd>{% endif %}
+    {% if fk_status and fk_status.get(job['id']) %}<dt>Tailorbird</dt><dd><span class="tag fk-status fk-status--{{ fk_status[job['id']] }}">{{ fk_labels[fk_status[job['id']]] }}</span></dd>{% endif %}
+  </dl>
+  <div class="drawer-actions">
+    <a class="btn primary" href="{{ job['apply_url'] or job['canonical_url'] }}" target="_blank" rel="noopener">Apply on {{ job['source_ats'] }} &rarr;</a>
+    {% set posting_id = job['id'] %}
+    {% include "_download_button.html" with context %}
+    {% include "_tailor_button.html" with context %}
+  </div>
+  {% if fit_intel(request) %}<div id="fit-panel" data-posting="{{ job['id'] }}"></div>{% endif %}
+  <hr>
+  <div class="jd">{{ job['description_text'] or 'No description was published on the board.' }}</div>
+</div>

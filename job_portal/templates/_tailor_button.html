@@ -1,0 +1,7 @@
+{# "Tailor and add to queue": hands the posting to Flockara's Workspace. Shown only while the application_queue flag is on for this browser. #}
+{% if fk_queue(request) %}
+<form method="post" action="/workspace/tailor" class="inline-form">
+  <input type="hidden" name="posting_id" value="{{ posting_id }}">
+  <button type="submit" class="btn ghost small" title="Send this job to Tailorbird and your Flockara applications">Tailor and add to queue</button>
+</form>
+{% endif %}

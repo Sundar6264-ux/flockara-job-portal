@@ -1,0 +1,10 @@
+{# The linked Tailorbird account's resumes. Using one runs search on exactly the
+   resume tailoring uses, so a deeper fit check done here is reused there. #}
+{% if resumes is none %}
+<p class="hint">Tailorbird could not be reached. Try again, or load a file.</p>
+{% elif not resumes %}
+<p class="hint">No Tailorbird resumes found for a connected account.</p>
+{% else %}
+<p class="hint">Use the same resume Tailorbird tailors from:</p>
+{% for r in resumes %}<button type="button" class="btn ghost small" data-fk-resume="{{ r.slug }}">{{ r.label }}</button> {% endfor %}
+{% endif %}

@@ -1,0 +1,33 @@
+{% if not index_ready %}
+  <p class="empty">The fit index is still building. This is a one-time step that runs in the
+    background; retrieve again in a moment.</p>
+{% elif search_note %}
+  <p class="empty">{{ search_note }}</p>
+{% elif not candidates %}
+  <p class="empty">No roles in the index matched. Try fewer or different keywords.</p>
+{% else %}
+<p class="resultcount">{{ candidates|length }} candidate role{{ '' if candidates|length == 1 else 's' }} retrieved
+  {% if keywords %}for "{{ keywords }}" {% endif %}, ordered by resume overlap. Retrieval rank is not a fit score.</p>
+<ul class="joblist">
+{% for c in candidates %}
+  <li class="job" data-id="{{ c.posting_id }}">
+    <div class="jobmain">
+      <div class="jobhead">
+        <button type="button" class="jobtitle" data-detail="{{ c.posting_id }}">{{ c.title or 'Untitled role' }}</button>
+      </div>
+      <div class="jobmeta">
+        <b>{{ c.company_name or c.source_ats }}</b>
+        <span>{{ c.locations | locs or 'location not stated' }}</span>
+        {% if c.workplace_type %}<span class="tag {{ c.workplace_type }}">{{ c.workplace_type }}</span>{% endif %}
+        {% if c.employment_type %}<span class="tag">{{ c.employment_type }}</span>{% endif %}
+      </div>
+      {% if c.snippet %}<div class="jobfoot"><span class="terms">{{ c.snippet }}</span></div>{% endif %}
+      <div class="jobfoot">
+        <button type="button" class="btn small fit-assess-btn" data-posting="{{ c.posting_id }}">Assess fit</button>
+        <a class="applylink" href="{{ c.apply_url or c.canonical_url }}" target="_blank" rel="noopener">Apply &rarr;</a>
+      </div>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}

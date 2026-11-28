@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Account{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  {% include "_nav.html" with context %}
+  <div class="topactions">
+    <span class="muted small">{{ session.label }}</span>
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="layout layout-single">
+  <section class="content">
+    <h1 class="page-title">Account</h1>
+    <p class="muted">Your display name and email, your password, and a summary of this account.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if ok %}<p class="ok">{{ ok }}</p>{% endif %}
+
+    <div class="account-grid">
+      <div class="account-col">
+        <section class="card">
+          <h2>Profile</h2>
+          <form method="post" action="/account/profile">
+            <label>Display name
+              <input type="text" name="label" value="{{ session.label }}" required>
+            </label>
+            <label>Email <span class="hint">optional, used for account notices</span>
+              <input type="email" name="email" value="{{ email or '' }}">
+            </label>
+            <label>Username
+              <input type="text" value="{{ username }}" disabled>
+              <span class="hint">set by an admin - ask to change it</span>
+            </label>
+            <button type="submit" class="btn primary">Save profile</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Password</h2>
+          <p class="hint" style="margin-top:0">A change takes effect on your next sign-in and does not
+            end other sessions on its own.</p>
+          <form method="post" action="/account/password">
+            <label>Current password
+              <input type="password" name="current_password" autocomplete="current-password" required>
+            </label>
+            <label>New password <span class="hint">at least 8 characters</span>
+              <input type="password" name="new_password" autocomplete="new-password" required minlength="8">
+            </label>
+            <button type="submit" class="btn primary">Change password</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="account-col">
+        <section class="card">
+          <h2>This account</h2>
+          <dl class="facts">
+            <dt>Signed in as</dt><dd>{{ session.label }}</dd>
+            <dt>Username</dt><dd>{{ username }}</dd>
+            <dt>Role</dt><dd>{{ 'Admin' if session.is_admin else 'Member' }}</dd>
+            <dt>Member since</dt><dd>{{ created_at | ago if created_at else 'unknown' }}</dd>
+            <dt>Last sign-in</dt><dd>{{ last_login_at | ago if last_login_at else 'this is your first' }}</dd>
+            <dt>Jobs downloaded</dt><dd>{{ "{:,}".format(download_count) }}</dd>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Shortcuts</h2>
+          <div class="account-links">
+            <a class="btn ghost small" href="/jobs">Search jobs</a>
+            <a class="btn ghost small" href="/fit">Fit check</a>
+            <a class="btn ghost small" href="/downloads">My downloads</a>
+            <a class="btn ghost small" href="/help">Help</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

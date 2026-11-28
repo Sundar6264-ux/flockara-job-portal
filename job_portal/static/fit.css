@@ -1,0 +1,55 @@
+/* /fit page. Reuses style.css tokens and its .card/.tag/.table-scroll/.notice
+   patterns; only the pieces with no existing equivalent are defined here. */
+
+.link-button{background:none;border:0;color:var(--accent-ink);font:inherit;
+  font-size:.82em;cursor:pointer;padding:0 .25rem;text-decoration:underline}
+
+#fit-results{margin:.9rem 0}
+.fit-history-list{display:flex;flex-direction:column;gap:.9rem}
+
+.fit-op{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line);
+  border-radius:var(--radius);padding:.85rem .9rem}
+.fit-op.completed{border-top-color:var(--accent)}
+.fit-op.failed{border-top-color:var(--err)}
+.fit-op.stale{border-top-color:var(--muted);opacity:.85}
+.fit-op-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;flex-wrap:wrap}
+.fit-op-head .muted{margin-left:.4rem}
+
+.fit-verdict{flex:none;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  padding:.15rem .55rem;border-radius:20px;background:var(--surface-2);color:var(--muted);
+  display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.fit-verdict.good_fit{background:var(--ok-soft);color:var(--ok)}
+.fit-verdict.stretch{background:var(--warn-soft);color:var(--warn)}
+.fit-verdict.not_fit{background:var(--err-soft);color:var(--err)}
+.fit-verdict.needs_clarification{background:var(--accent-soft);color:var(--accent-ink)}
+.fit-verdict.failed{background:var(--err-soft);color:var(--err)}
+.fit-verdict.stale{background:var(--surface-2);color:var(--muted)}
+.fit-verdict.pending{background:var(--accent-soft);color:var(--accent-ink)}
+
+.fit-rationale{margin:.6rem 0 .8rem;color:var(--ink-2)}
+
+.fit-matrix{font-size:.85rem}
+.fit-matrix th,.fit-matrix td{vertical-align:top}
+.fit-matrix td:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
+
+.fit-status{font-size:.74rem;font-weight:600;padding:.05rem .4rem;border-radius:4px;
+  background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.fit-status.supported{background:var(--ok-soft);color:var(--ok)}
+.fit-status.transferable{background:var(--warn-soft);color:var(--warn)}
+.fit-status.contradicted{background:var(--err-soft);color:var(--err)}
+.fit-status.not_demonstrated,.fit-status.unclear{background:var(--surface-2);color:var(--ink-2)}
+/* Engine v2 statuses (2026-09-23). Same three readings as v1: shown, partly
+   shown, not shown, plus an explicit conflict. */
+.fit-status.listed,.fit-status.partial,.fit-status.weak{background:var(--warn-soft);color:var(--warn)}
+.fit-status.not_shown,.fit-status.uncertain{background:var(--surface-2);color:var(--ink-2)}
+.fit-status.conflict{background:var(--err-soft);color:var(--err)}
+.fit-verify{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+ul.fit-bad li{color:var(--err)}
+
+.fit-evidence{margin:.2rem 0;padding-left:1rem}
+.fit-evidence li{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);margin:.15rem 0}
+.fit-question{margin:.3rem 0 0;color:var(--accent-ink);font-size:.82rem}
+
+.fit-clarify{margin-top:.9rem;padding:.75rem;background:var(--surface-2);border-radius:6px;
+  display:flex;flex-direction:column;gap:.2rem}
+.fit-clarify label{font-weight:400;color:var(--ink-2)}

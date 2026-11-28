@@ -1,0 +1,20 @@
+{% if rejected %}
+  <div class="banner warn">A refresh is already running.</div>
+{% elif state.running %}
+  <div class="banner running" data-poll="1">
+    <span class="spinner"></span>
+    Refreshing live data: {{ state.done }}/{{ state.total or '?' }} boards
+    {% if state.current %}<span class="muted">({{ state.current }})</span>{% endif %}
+    <span class="muted">{{ state.elapsed }}s</span>
+    <span class="bar"><span style="width: {{ (100 * state.done / state.total) if state.total else 0 }}%"></span></span>
+  </div>
+{% elif state.error %}
+  <div class="banner error">Refresh failed: {{ state.error }}</div>
+{% elif state.result %}
+  <div class="banner ok" data-reload="1">
+    Refresh done: {{ state.result.boards_ok }}/{{ state.result.boards_total }} boards,
+    {{ state.result.postings_new }} new, {{ state.result.postings_changed }} changed,
+    {{ state.result.postings_closed }} closed.
+    {% if state.result.boards_failed %}<b>{{ state.result.boards_failed }} board(s) failed.</b>{% endif %}
+  </div>
+{% endif %}

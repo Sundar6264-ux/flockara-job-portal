@@ -1,0 +1,27 @@
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<textarea id="resume_text" name="resume_text" form="filters" hidden>{{ resume_text or '' }}</textarea>
+<input type="hidden" id="fk_prefs" name="fk_prefs" form="filters" value="{{ fk_prefs_json or '{}' }}">
+{% if resume_text %}
+  <p class="ok">Resume loaded: {{ "{:,}".format(words) }} words. Results are ranked by fit.</p>
+  <label>Candidate name
+    <input type="text" id="candidate-src" value="{{ candidate }}">
+    <span class="hint">used for the ZIP filename</span>
+  </label>
+  {% if from_flockara %}<p class="hint">Your Tailorbird resume "{{ from_flockara.label }}", the same one Tailorbird tailors from, so fit checks are shared.</p>
+  {% elif fit_intel(request) %}<div id="fk-save"><button type="button" class="btn ghost small" data-fk-save>Save this resume to my Flockara profile</button>
+    <span class="hint">Optional. Nothing is saved unless you press this; Tailorbird reads it into a resume, billed to your key.</span></div>{% endif %}
+  <button type="button" class="btn ghost small" id="resume-clear">Remove resume</button>
+{% else %}
+  <p class="hint">Optional. With a resume loaded, every result gets a keyword relevance score and the terms it matched.</p>
+  <div class="resume-inputs">
+    <input type="file" id="resume-file" accept=".txt,.md,.pdf,.docx">
+    <details>
+      <summary>or paste text</summary>
+      <textarea id="resume-paste" rows="6" placeholder="Paste your resume here"></textarea>
+    </details>
+    <button type="button" class="btn ghost small" id="resume-load">Load resume</button>
+  </div>
+  {% if fit_intel(request) %}
+  <div id="fk-resumes" data-fk-autoload><button type="button" class="btn ghost small" data-fk-resumes>Use a resume from Tailorbird</button></div>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,9 @@
+{% if not history %}
+  <p class="hint">No assessments yet. Retrieve some roles above and press "Assess fit" on one.</p>
+{% else %}
+  <div class="fit-history-list">
+  {% for op in history %}
+    {% include "_fit_operation.html" %}
+  {% endfor %}
+  </div>
+{% endif %}

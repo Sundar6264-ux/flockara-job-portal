@@ -1,0 +1,11 @@
+{# Fit chips for one result row: the preliminary fit from the local engine
+   (`cf`), replaced by the verified fit once Flockara has verified it (`a`). #}
+{% set done = a and a.status == 'completed' and a.payload %}
+{% if done %}
+<span class="tag fitv fitv--{{ a.payload.verdict }}" title="{{ fit_terms.get(a.payload.verdict, ('', ''))[1] }} Verified by Claude: {{ (a.payload.final.reason if a.payload.final else a.payload.rationale) | e }}">Verified fit: {{ fit_labels.get(a.payload.verdict, a.payload.verdict) }}</span>
+{% elif cf %}
+<span class="tag fitv fitv--prelim fitv--{{ cf.verdict }}" title="{{ fit_terms.get(cf.verdict, ('', ''))[1] }} Preliminary, not yet checked by Claude: {{ cf.rationale | e }}">Preliminary fit: {{ fit_labels.get(cf.verdict, cf.verdict) }}</span>
+{% if a and a.status == 'pending' %}<span class="tag aiv aiv--pending" title="Being verified">Verifying</span>
+{% elif a and a.status == 'off' %}<span class="tag aiv aiv--off" title="Verification paused: {{ (a.reason or '') | replace('_', ' ') }}">Not verified</span>
+{% elif a and a.status == 'failed' %}<span class="tag aiv aiv--off" title="Verification failed; the preliminary fit stands">Not verified</span>{% endif %}
+{% endif %}

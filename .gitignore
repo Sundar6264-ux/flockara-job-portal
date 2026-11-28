@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.db-wal
+*.db-shm
+logs/
+.run/
+data/
+backups/
+bin/
+*.log
+.session_secret
+.backup_passphrase
+
+# public snapshot: never commit credentials
+credentials.json
+token.json
+*.pem
+*.key
+.env.*
+!.env.example

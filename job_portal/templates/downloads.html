@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}My Downloads{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  {% include "_nav.html" with context %}
+  <div class="topactions">
+    <span class="muted small">{{ session.label }}</span>
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="layout layout-single">
+  <section class="content">
+    <h1 class="page-title">My Downloads</h1>
+    <p class="muted">Jobs you've pulled into a ZIP from this account, newest first. Marked
+      automatically when you export; unmark any of them below if you want it off this list.</p>
+    {% if rows %}
+    <p class="resultcount">You've saved <b>{{ rows | length }}</b> job description{{ '' if rows | length == 1 else 's' }}.</p>
+    {% endif %}
+
+    {% if not rows %}
+    <p class="empty">Nothing downloaded yet. Export a selection from <a href="/jobs">Jobs</a> and it
+      shows up here.</p>
+    {% else %}
+    <ul class="joblist">
+      {% for job in rows %}
+      {% set posting_id = job['id'] %}
+      {% set downloaded = true %}
+      <li class="job downloaded" data-id="{{ job['id'] }}">
+        <div class="jobmain">
+          <div class="jobhead">
+            <button type="button" class="jobtitle" data-detail="{{ job['id'] }}">{{ job['title'] or 'Untitled role' }}</button>
+          </div>
+          <div class="jobmeta">
+            <b>{{ job['company_name'] or job['board_token'] }}</b>
+            <span>{{ job['locations'] | locs or 'location not stated' }}</span>
+            {% if job['workplace_type'] %}<span class="tag {{ job['workplace_type'] }}">{{ job['workplace_type'] }}</span>{% endif %}
+            {% if job['status'] != 'open' %}<span class="tag closed">closed</span>{% endif %}
+          </div>
+          <div class="jobfoot">
+            <span class="muted">downloaded {{ job['downloaded_at'] | ago }}</span>
+            {% include "_download_button.html" with context %}
+            <a class="applylink" href="{{ job['apply_url'] or job['canonical_url'] }}" target="_blank" rel="noopener">Apply &rarr;</a>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <button type="button" id="drawer-close" class="btn ghost small">Close</button>
+  </div>
+  <div id="drawer-content"></div>
+</div>
+<div id="scrim" hidden></div>
+{% endblock %}

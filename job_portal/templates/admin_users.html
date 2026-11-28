@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Manage Accounts{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  {% include "_nav.html" with context %}
+  <div class="topactions">
+    <span class="muted small">{{ session.label }}</span>
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="layout layout-single wide">
+  <section class="content">
+    <h1 class="page-title">Manage Accounts</h1>
+    {% if fk_workspace(request) %}<p class="muted small">Flockara sign ins are managed on <a href="{{ flockara_origin }}/admin/flockara-accounts">Flockara accounts</a>.</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if ok %}<p class="ok">{{ ok }}</p>{% endif %}
+    {% if setup_link %}
+      <p class="ok">One-time set-password link (works once, then expires):<br>
+        <code class="wrap">{{ setup_link }}</code></p>
+    {% endif %}
+
+    <section class="card">
+      <h2>Add an account</h2>
+      <form method="post" action="/admin/users/create" class="inline-fields">
+        <label>Username <input type="text" name="username" required></label>
+        <label>Display name <input type="text" name="label" placeholder="defaults to username"></label>
+        <label>Email <input type="email" name="email"></label>
+        <label class="check"><input type="checkbox" name="is_admin" value="1"> Admin</label>
+        <button type="submit" class="btn primary">Create</button>
+      </form>
+      <p class="hint">The account is created with no password. A one-time link to set one
+        is emailed (if an address is given) and shown here.</p>
+    </section>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Username</th><th>Name</th><th>Email</th><th>Admin</th><th>Last sign-in</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for a in accounts %}
+          <tr>
+            <td>{{ a.username }}</td>
+            <td>{{ a.label }}</td>
+            <td>{{ a.email or '' }}</td>
+            <td>{{ 'yes' if a.is_admin else 'no' }}</td>
+            <td>{{ a.last_login_at | ago if a.last_login_at else 'never' }}</td>
+            <td class="row-actions">
+              <form method="post" action="/admin/users/toggle-admin" class="inline-form">
+                <input type="hidden" name="slug" value="{{ a.slug }}">
+                <input type="hidden" name="is_admin" value="{{ '0' if a.is_admin else '1' }}">
+                <button type="submit" class="btn ghost small">{{ 'Remove admin' if a.is_admin else 'Make admin' }}</button>
+              </form>
+              <form method="post" action="/admin/users/password" class="inline-form"
+                    onsubmit="return confirm('Lock {{ a.username }} out and send a set-password link? Their current password and sessions stop working now.');">
+                <input type="hidden" name="slug" value="{{ a.slug }}">
+                <button type="submit" class="btn ghost small">Reset password</button>
+              </form>
+              <form method="post" action="/admin/users/delete" class="inline-form"
+                    onsubmit="return confirm('Delete {{ a.username }}? This cannot be undone.');">
+                <input type="hidden" name="slug" value="{{ a.slug }}">
+                <button type="submit" class="btn ghost small danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

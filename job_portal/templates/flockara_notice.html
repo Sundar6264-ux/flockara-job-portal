@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<header class="topbar">{{ brand_row() }}<a class="link-quiet" href="/">Sign in</a></header>
+<main class="layout layout-single">
+  <section class="content">
+    <h1 class="page-title">{{ title }}</h1>
+    <section class="card"><p role="alert">{{ message }}</p><p class="hint"><a href="/">Back to Job Portal</a></p></section>
+  </section>
+</main>
+{% endblock %}

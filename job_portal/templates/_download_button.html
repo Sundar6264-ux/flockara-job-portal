@@ -1,0 +1,7 @@
+{# Shared by the results list and the detail drawer, so a toggle in either
+   place shows the same markup and app.js can wire both with one listener. #}
+<button type="button" class="dl-toggle{{ ' dl-on' if downloaded else '' }}"
+        data-posting="{{ posting_id }}" data-downloaded="{{ 'true' if downloaded else 'false' }}"
+        title="Not an application status - just marks that you've already downloaded this one.">
+  {{ '✓ Downloaded' if downloaded else 'Mark downloaded' }}
+</button>

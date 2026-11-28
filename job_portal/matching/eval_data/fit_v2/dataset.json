@@ -1,0 +1,1354 @@
+{
+ "dataset": "flockara.fit_eval",
+ "version": "2.1",
+ "label_status": "authored_pending_human_review",
+ "label_note": "Labels were written by the engineer who built the engine (Claude, 2026-09-22), not by an independent reviewer. Treat every gate result on this set as provisional until a human reviews each label; profiles and postings are fictional.",
+ "profiles": [
+  {
+   "id": "p_backend",
+   "compatible_groups": [
+    "software",
+    "infra",
+    "data",
+    "eng_mgmt"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate A",
+     "location": "Austin, TX"
+    },
+    "summary": "Backend engineer building payment APIs and event pipelines.",
+    "skills": {
+     "languages": [
+      "Python",
+      "Go",
+      "SQL"
+     ],
+     "tools": [
+      "PostgreSQL",
+      "Kafka",
+      "Docker",
+      "AWS",
+      "Terraform",
+      "Redis"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Payments Co",
+      "title": "Software Engineer II",
+      "start_date": "2021-03",
+      "end_date": "2025-08",
+      "bullets": [
+       "Built payment APIs in Python and Django on PostgreSQL serving 3M requests a day.",
+       "Ran event streaming pipelines on Kafka for ledger updates.",
+       "Cut p99 latency 40% by adding Redis caching.",
+       "Deployed services on AWS with Docker and Terraform."
+      ]
+     },
+     {
+      "company": "Retail Web Ltd",
+      "title": "Software Engineer",
+      "start_date": "2019-01",
+      "end_date": "2021-02",
+      "bullets": [
+       "Wrote Go microservices for inventory sync.",
+       "Maintained CI pipelines in GitHub Actions."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "State University",
+      "degree": "BS",
+      "field_of_study": "Computer Science"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "about 6.5 years, mid to senior backend"
+  },
+  {
+   "id": "p_nurse",
+   "compatible_groups": [
+    "healthcare"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate B",
+     "location": "Columbus, OH"
+    },
+    "summary": "Registered nurse with medical surgical and telemetry experience.",
+    "skills": {
+     "clinical": [
+      "Telemetry monitoring",
+      "IV therapy",
+      "Epic charting",
+      "Wound care"
+     ]
+    },
+    "experience": [
+     {
+      "company": "County Hospital",
+      "title": "Registered Nurse",
+      "start_date": "2020-06",
+      "end_date": "2025-07",
+      "bullets": [
+       "Cared for 5 to 6 patients per shift on a 32 bed medical surgical unit.",
+       "Monitored telemetry and titrated IV drips under protocol.",
+       "Documented assessments and care plans in Epic.",
+       "Precepted 6 new graduate nurses."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Ohio College of Nursing",
+      "degree": "BSN",
+      "field_of_study": "Nursing"
+     }
+    ],
+    "certifications": [
+     {
+      "name": "Registered Nurse (RN) license, Ohio"
+     },
+     {
+      "name": "BLS"
+     },
+     {
+      "name": "ACLS"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "5 years RN, no ICU"
+  },
+  {
+   "id": "p_accountant",
+   "compatible_groups": [
+    "finance",
+    "operations"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate C",
+     "location": "Chicago, IL"
+    },
+    "summary": "Staff accountant focused on month end close and reconciliations.",
+    "skills": {
+     "tools": [
+      "NetSuite",
+      "Excel",
+      "BlackLine"
+     ],
+     "knowledge": [
+      "US GAAP",
+      "Account reconciliation",
+      "Accruals"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Midwest Manufacturing",
+      "title": "Staff Accountant",
+      "start_date": "2022-01",
+      "end_date": "2025-06",
+      "bullets": [
+       "Owned month end close for 3 entities, closing in 5 business days.",
+       "Prepared balance sheet reconciliations in BlackLine.",
+       "Booked accruals and prepaid amortization in NetSuite.",
+       "Supported the annual external audit with PBC schedules."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Lake University",
+      "degree": "BS",
+      "field_of_study": "Accounting"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "3.5 years, not a CPA"
+  },
+  {
+   "id": "p_marketing",
+   "compatible_groups": [
+    "go_to_market",
+    "media"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate D",
+     "location": "Denver, CO"
+    },
+    "summary": "Marketing manager running demand generation for B2B software.",
+    "skills": {
+     "tools": [
+      "HubSpot",
+      "Google Analytics",
+      "Salesforce",
+      "SEMrush"
+     ],
+     "areas": [
+      "SEO",
+      "Email marketing",
+      "Paid search"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Cloud Tools Inc",
+      "title": "Marketing Manager",
+      "start_date": "2020-02",
+      "end_date": "2025-05",
+      "bullets": [
+       "Ran demand generation programs producing 1,200 MQLs a quarter.",
+       "Managed a $600K annual paid search budget.",
+       "Grew organic traffic 70% through an SEO content program.",
+       "Built nurture email programs in HubSpot."
+      ]
+     },
+     {
+      "company": "Agency North",
+      "title": "Marketing Specialist",
+      "start_date": "2017-06",
+      "end_date": "2020-01",
+      "bullets": [
+       "Wrote blog and social content for 10 clients.",
+       "Reported campaign results in Google Analytics."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Front Range University",
+      "degree": "BA",
+      "field_of_study": "Communications"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "8 years marketing"
+  },
+  {
+   "id": "p_datasci",
+   "compatible_groups": [
+    "data",
+    "software"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate E",
+     "location": "Seattle, WA"
+    },
+    "summary": "Data scientist building experimentation and churn models.",
+    "skills": {
+     "languages": [
+      "Python",
+      "SQL",
+      "R"
+     ],
+     "tools": [
+      "pandas",
+      "scikit-learn",
+      "Airflow",
+      "Snowflake",
+      "Tableau"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Subscription Co",
+      "title": "Data Scientist",
+      "start_date": "2021-07",
+      "end_date": "2025-09",
+      "bullets": [
+       "Built a churn model in scikit-learn that cut churn 8%.",
+       "Designed and analyzed A/B tests for pricing pages.",
+       "Wrote SQL pipelines in Snowflake orchestrated by Airflow.",
+       "Built Tableau dashboards for the growth team."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Pacific University",
+      "degree": "MS",
+      "field_of_study": "Statistics"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "4 years data science"
+  },
+  {
+   "id": "p_warehouse",
+   "compatible_groups": [
+    "trades",
+    "operations"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate F",
+     "location": "Memphis, TN"
+    },
+    "summary": "Warehouse supervisor leading inbound and outbound shifts.",
+    "skills": {
+     "tools": [
+      "Manhattan WMS",
+      "RF scanners"
+     ],
+     "areas": [
+      "OSHA safety",
+      "Inventory control",
+      "Forklift operation"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Regional Distribution",
+      "title": "Warehouse Shift Supervisor",
+      "start_date": "2019-04",
+      "end_date": "2025-08",
+      "bullets": [
+       "Supervised 25 associates across receiving and shipping.",
+       "Kept inventory accuracy above 99.5% with cycle counts in Manhattan WMS.",
+       "Ran daily safety huddles and cut recordable incidents by half."
+      ]
+     },
+     {
+      "company": "Big Box Logistics",
+      "title": "Forklift Operator",
+      "start_date": "2016-05",
+      "end_date": "2019-03",
+      "bullets": [
+       "Operated sit down and reach forklifts in a 400,000 sq ft facility."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Memphis High School",
+      "degree": "High school diploma",
+      "field_of_study": ""
+     }
+    ],
+    "certifications": [
+     {
+      "name": "OSHA 10"
+     },
+     {
+      "name": "Forklift operator certification"
+     }
+    ]
+   },
+   "preferences": {},
+   "note": "9 years warehouse, no degree"
+  },
+  {
+   "id": "p_junior_fe",
+   "compatible_groups": [
+    "software"
+   ],
+   "resume": {
+    "contact": {
+     "name": "Candidate G",
+     "location": "San Jose, CA"
+    },
+    "summary": "Frontend developer building React applications.",
+    "skills": {
+     "languages": [
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS"
+     ],
+     "tools": [
+      "React",
+      "Next.js",
+      "Jest"
+     ]
+    },
+    "experience": [
+     {
+      "company": "Startup One",
+      "title": "Frontend Developer",
+      "start_date": "2024-01",
+      "end_date": "2025-08",
+      "bullets": [
+       "Built React and TypeScript screens for a scheduling app.",
+       "Wrote Jest tests raising coverage from 40% to 75%."
+      ]
+     },
+     {
+      "company": "Startup One",
+      "title": "Software Engineering Intern",
+      "start_date": "2023-06",
+      "end_date": "2023-12",
+      "bullets": [
+       "Fixed CSS layout bugs across the marketing site."
+      ]
+     }
+    ],
+    "education": [
+     {
+      "institution": "Bay University",
+      "degree": "MS",
+      "field_of_study": "Computer Science"
+     }
+    ]
+   },
+   "preferences": {
+    "sponsorship_required": "yes",
+    "work_authorization": "F-1 OPT, needs sponsorship"
+   },
+   "note": "1.6 years professional, needs sponsorship"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j_backend_mid",
+   "title": "Backend Engineer",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Design and build APIs for our payments platform\n- Collaborate with product managers and designers\n- Participate in on call\n\nRequirements\n- 4+ years of experience building backend services in Python or Go\n- Experience with PostgreSQL\n- Experience with Kafka or another event streaming platform\n\nNice to have\n- Experience with Terraform\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_backend_staff",
+   "title": "Staff Backend Engineer",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Set technical direction for the payments platform\n- Mentor senior engineers\n\nRequirements\n- 10+ years of experience building distributed systems\n- Experience leading multi team architecture efforts\n- Deep expertise with Kafka and PostgreSQL at scale\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_sre",
+   "title": "Site Reliability Engineer",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Keep production healthy and improve on call\n\nRequirements\n- 3+ years of experience operating services on AWS\n- Experience with Terraform and Docker\n- Experience with observability tools such as Datadog or Prometheus\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_frontend",
+   "title": "Frontend Engineer",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Build accessible React interfaces\n- Work closely with design\n\nRequirements\n- 2+ years of experience with React and TypeScript\n- Experience writing unit tests with Jest\n- Strong CSS skills\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_frontend_citizen",
+   "title": "Frontend Engineer, Federal",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 1+ years of experience with React and TypeScript\n- Must be a U.S. citizen; we are unable to sponsor visas\n- Ability to obtain a Public Trust clearance\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_ml",
+   "title": "Machine Learning Engineer",
+   "group": "software",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 3+ years of experience deploying machine learning models to production\n- Experience with PyTorch or TensorFlow\n- Experience with Python and SQL\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_ds",
+   "title": "Data Scientist, Growth",
+   "group": "data",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Partner with marketing to measure campaigns\n\nRequirements\n- 3+ years of experience in data science\n- Experience designing and analyzing A/B tests\n- Proficiency in Python and SQL\n- Experience with Snowflake or BigQuery\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_analyst",
+   "title": "Data Analyst",
+   "group": "data",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 2+ years of experience with SQL\n- Experience building dashboards in Tableau or Looker\n- Excellent communication skills\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_rn_medsurg",
+   "title": "Registered Nurse, Medical Surgical",
+   "group": "healthcare",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Provide direct patient care\n- Collaborate with physicians and the care team\n\nRequirements\n- Active RN license in Ohio required\n- BLS certification required\n- 1+ years of acute care nursing experience\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_rn_icu",
+   "title": "ICU Registered Nurse",
+   "group": "healthcare",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- Active RN license required\n- 2+ years of ICU experience required\n- CCRN certification required\n- ACLS and BLS required\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_np",
+   "title": "Nurse Practitioner",
+   "group": "healthcare",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- Active Nurse Practitioner license required\n- Master of Science in Nursing required\n- DEA registration required\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_staff_acct",
+   "title": "Staff Accountant",
+   "group": "finance",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Prepare journal entries and reconciliations\n\nRequirements\n- 2+ years of accounting experience\n- Bachelor's degree in Accounting\n- Working knowledge of US GAAP\n- Experience with NetSuite is a plus\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_senior_acct_cpa",
+   "title": "Senior Accountant",
+   "group": "finance",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 5+ years of progressive accounting experience\n- Active CPA license required\n- Experience with SEC reporting\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_ap_clerk",
+   "title": "Accounts Payable Specialist",
+   "group": "finance",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 1+ years of accounts payable experience\n- Experience with three way match\n- Proficiency in Excel\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_mktg_mgr",
+   "title": "Demand Generation Marketing Manager",
+   "group": "go_to_market",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Own pipeline targets for the mid market segment\n\nRequirements\n- 5+ years of B2B marketing experience\n- Experience with HubSpot or Marketo\n- Experience managing paid search budgets\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_seo",
+   "title": "SEO Content Strategist",
+   "group": "go_to_market",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 3+ years of SEO experience\n- Experience with SEMrush or Ahrefs\n- Strong writing skills\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_ae",
+   "title": "Account Executive",
+   "group": "go_to_market",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 3+ years of quota carrying B2B sales experience\n- Experience with Salesforce\n- Track record of exceeding quota\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_wh_super",
+   "title": "Warehouse Operations Supervisor",
+   "group": "trades",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nResponsibilities\n- Lead a team of associates on second shift\n\nRequirements\n- 3+ years of warehouse supervisory experience\n- Experience with a WMS such as Manhattan\n- Forklift certification preferred\n- Able to lift up to 50 pounds\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_cdl",
+   "title": "CDL Class A Driver",
+   "group": "trades",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- Valid CDL Class A license required\n- 2+ years of tractor trailer driving experience\n- Clean driving record\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_electrician",
+   "title": "Industrial Electrician",
+   "group": "trades",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- Journeyman electrician license required\n- 4+ years of industrial electrical experience\n- Experience with PLCs\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_pm",
+   "title": "Product Manager, Payments",
+   "group": "product",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- 4+ years of product management experience\n- Experience shipping payments products\n- Experience working with engineering teams\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  },
+  {
+   "id": "j_teacher",
+   "title": "High School Math Teacher",
+   "group": "education",
+   "text": "Acme is a leading provider of software for growing businesses, trusted by 5,000 customers.\n\nRequirements\n- State teaching certification in mathematics required\n- Bachelor's degree required\n- Experience teaching grades 9 to 12\n\nBenefits\n- Medical, dental and vision insurance\n- 401(k) with company match\n- Flexible paid time off\n"
+  }
+ ],
+ "pairs": [
+  {
+   "profile": "p_backend",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "Experience with PostgreSQL": "PostgreSQL",
+     "Kafka or another event streaming": "Kafka"
+    },
+    "must_not_support": [
+     "Collaborate with product managers"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_backend_staff",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "10+ years asked, 6.5 shown"
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_sre",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "good_fit",
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "Terraform and Docker": "Terraform"
+    },
+    "must_not_support": []
+   },
+   "note": "no observability tooling shown"
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_frontend",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_ml",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "Python shown, no ML"
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_ds",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_pm",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "adjacent family"
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_rn_medsurg",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_staff_acct",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_cdl",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_ae",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_backend",
+   "job": "j_teacher",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_rn_medsurg",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "BLS certification": "BLS",
+     "Active RN license": "Registered Nurse"
+    },
+    "must_not_support": [
+     "Provide direct patient care"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_rn_icu",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "missing_required_credential"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "no ICU, no CCRN. Corrected 2026-09-22 after the first real model run: CCRN is stated as required, and a missing required certification is a hard conflict by the spec, so not_fit (was labelled stretch)."
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_np",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "missing_required_credential"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "NP license and MSN required, RN only"
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_staff_acct",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_nurse",
+   "job": "j_teacher",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_staff_acct",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "US GAAP": "GAAP"
+    },
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_senior_acct_cpa",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "missing_required_credential"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_ap_clerk",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "good_fit",
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_rn_medsurg",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_accountant",
+   "job": "j_ds",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_mktg_mgr",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "HubSpot or Marketo": "HubSpot"
+    },
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_seo",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "SEMrush or Ahrefs": "SEMrush"
+    },
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_ae",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "adjacent go to market, no quota"
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_rn_medsurg",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_marketing",
+   "job": "j_analyst",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_ds",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "A/B tests": "A/B",
+     "Snowflake or BigQuery": "Snowflake"
+    },
+    "must_not_support": [
+     "Partner with marketing"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_analyst",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_ml",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_rn_icu",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_datasci",
+   "job": "j_mktg_mgr",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_warehouse",
+   "job": "j_wh_super",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "WMS such as Manhattan": "Manhattan"
+    },
+    "must_not_support": [
+     "Lead a team of associates"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_warehouse",
+   "job": "j_cdl",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "missing_required_credential"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_warehouse",
+   "job": "j_electrician",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "needs_review",
+     "not_fit"
+    ],
+    "conflicts": [
+     "missing_required_credential"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_warehouse",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_warehouse",
+   "job": "j_staff_acct",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_junior_fe",
+   "job": "j_frontend",
+   "expected": {
+    "verdict": "good_fit",
+    "acceptable": [
+     "good_fit",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {
+     "React and TypeScript": "React",
+     "unit tests with Jest": "Jest"
+    },
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_junior_fe",
+   "job": "j_frontend_citizen",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "work_authorization"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "needs sponsorship, posting cannot sponsor: a profile fact, verified without a model"
+  },
+  {
+   "profile": "p_junior_fe",
+   "job": "j_backend_staff",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": "1.6 years vs a staff role. Corrected 2026-09-22: a seniority shortfall is a soft conflict (caps at stretch, never not_fit), so it is no longer labelled as a hard conflict."
+  },
+  {
+   "profile": "p_junior_fe",
+   "job": "j_backend_mid",
+   "expected": {
+    "verdict": "stretch",
+    "acceptable": [
+     "needs_review",
+     "stretch"
+    ],
+    "conflicts": [],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  },
+  {
+   "profile": "p_junior_fe",
+   "job": "j_rn_medsurg",
+   "expected": {
+    "verdict": "not_fit",
+    "acceptable": [
+     "not_fit"
+    ],
+    "conflicts": [
+     "profession_mismatch"
+    ],
+    "must_support": {},
+    "must_not_support": []
+   },
+   "note": ""
+  }
+ ],
+ "years_cases": [
+  {
+   "text": "5+ years of experience with Python",
+   "years": 5
+  },
+  {
+   "text": "At least 3 years building distributed systems",
+   "years": 3
+  },
+  {
+   "text": "3-5 years of professional experience",
+   "years": 3
+  },
+  {
+   "text": "8 to 10 years of relevant experience",
+   "years": 8
+  },
+  {
+   "text": "2 yrs exp in retail",
+   "years": 2
+  },
+  {
+   "text": "Minimum of 7 years in product management",
+   "years": 7
+  },
+  {
+   "text": "Must be 18 years of age or older",
+   "years": null
+  },
+  {
+   "text": "Must be at least 21 years old",
+   "years": null
+  },
+  {
+   "text": "Founded 25 years ago, we lead the market",
+   "years": null
+  },
+  {
+   "text": "A 3 year plan for the platform",
+   "years": null
+  },
+  {
+   "text": "Within 2 years you will lead the team",
+   "years": null
+  },
+  {
+   "text": "Over the past 10 years our revenue tripled",
+   "years": null
+  },
+  {
+   "text": "Python experience",
+   "years": null
+  }
+ ],
+ "changes": [
+  "2.1 (2026-09-22): two labels corrected after the first real model run, see the notes on p_nurse/j_rn_icu and p_junior_fe/j_backend_staff; the engine was changed in the same step to treat experience and seniority shortfalls as soft conflicts."
+ ]
+}

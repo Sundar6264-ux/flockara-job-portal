@@ -1,0 +1,122 @@
+{# Engine v2 rows carry op.final (the same verdict block the Jobs page chip and
+   the job drawer show). Rows assessed by v1 before 2026-09-23 keep their own
+   payload and their own words, so history stays readable. #}
+{% set verdict_label = {'good_fit': 'Good fit', 'stretch': 'Stretch', 'not_fit': 'Not a fit',
+                        'needs_review': 'Needs review', 'needs_clarification': 'Needs clarification'} %}
+{% set status_label = {'supported': 'supported', 'transferable': 'transferable', 'not_demonstrated': 'not demonstrated',
+                       'contradicted': 'contradicted', 'unclear': 'unclear', 'listed': 'listed only',
+                       'partial': 'partly shown', 'weak': 'weak match', 'not_shown': 'not shown',
+                       'uncertain': 'unclear', 'conflict': 'conflict'} %}
+{% if inline_note is defined and inline_note %}<p class="muted small">{{ inline_note }}</p>{% endif %}
+{% if inline_error is defined and inline_error %}
+  <div class="fit-op failed"><p class="error">{{ inline_error }}</p></div>
+{% elif op is none %}
+  <div class="fit-op failed"><p class="error">That assessment could not be started.</p></div>
+{% else %}
+<div class="fit-op {{ op.status }}" data-op="{{ op.id }}"{% if not op.is_terminal %} data-poll="{{ op.id }}"{% endif %}>
+  <div class="fit-op-head">
+    <div>
+      <b>{{ op.posting_title }}</b>
+      {% if op.posting_company %}<span class="muted">{{ op.posting_company }}</span>{% endif %}
+      {% if op.has_addendum %}<span class="tag">with your clarifications</span>{% endif %}
+    </div>
+    {% if op.status == 'completed' and op.verdict %}
+      <span class="fit-verdict {{ op.verdict }}">{{ verdict_label.get(op.verdict, op.verdict) }}</span>
+    {% elif op.status == 'stale' %}
+      <span class="fit-verdict stale">stale</span>
+    {% elif op.status == 'failed' %}
+      <span class="fit-verdict failed">error</span>
+    {% else %}
+      <span class="fit-verdict pending"><span class="spinner"></span> assessing</span>
+    {% endif %}
+  </div>
+
+  {% if op.status in ('queued', 'assessing') %}
+    <p class="muted small">Started {{ op.created_at[:16] }}Z. This page checks back on its own.</p>
+
+  {% elif op.status == 'failed' %}
+    <p class="error">{{ op.error or 'The assessment did not complete.' }}</p>
+    <p class="muted small">This is a technical error, not a fit result. Nothing about your fit is implied.</p>
+
+  {% elif op.status == 'stale' %}
+    <p class="muted">This assessment was run against a version of your resume that has since changed,
+      so it no longer reflects your current resume.</p>
+    <button type="button" class="btn small fit-reassess-btn" data-posting="{{ op.posting_id }}">Re-assess with current resume</button>
+
+  {% elif op.status == 'completed' %}
+    <p class="fit-rationale">{{ op.rationale }}</p>
+    {% if op.final %}
+      <p class="muted small">
+        {% if op.final.confidence %}Confidence {{ op.final.confidence }}.{% endif %}
+        {% if op.verified %}Checked in depth by Flockara.{% else %}From the local rules on your resume text.{% endif %}
+        {% if op.counts %}{{ op.counts.supported }} of {{ op.counts.blocking }} required items shown.{% endif %}
+      </p>
+      {% set hard = op.final.conflicts | selectattr('verified') | rejectattr('soft') | list %}
+      {% set short = op.final.conflicts | selectattr('verified') | selectattr('soft') | list %}
+      {% set possible = op.final.conflicts | rejectattr('verified') | list %}
+      {% if hard %}<h4>Hard conflicts</h4><ul class="fit-bad">{% for c in hard %}<li>{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+      {% if short %}<h4>Verified shortfalls</h4><ul>{% for c in short %}<li>{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+      {% if possible %}<h4>Possible conflicts, not confirmed</h4><ul>{% for c in possible %}<li>{{ c.text }}</li>{% endfor %}</ul>
+        <p class="muted small">Possible means the rules noticed something; nothing here counts against you until it is confirmed.</p>{% endif %}
+      {% if op.preferred_gaps %}<p class="muted small">Nice to have, not shown: {{ op.preferred_gaps[:4] | map(attribute='text') | join('; ') }}</p>{% endif %}
+    {% endif %}
+    {% if op.matrix %}
+    <div class="table-scroll">
+      <table class="fit-matrix">
+        <thead><tr><th>#</th><th>Stated requirement</th><th>{{ 'Kind' if op.engine == 'v2' else 'Importance' }}</th><th>Finding</th><th>Evidence and notes</th></tr></thead>
+        <tbody>
+        {% for r in op.matrix %}
+          <tr>
+            <td>{{ r.id }}</td>
+            <td>
+              {{ r.text }}
+              {% if r.alternatives %}<div class="muted small">Any of: {{ r.alternatives | join(' / ') }}</div>{% endif %}
+              {% for t in r.constraint_tags %}<span class="tag">{{ t }}</span>{% endfor %}
+            </td>
+            <td><span class="muted small">{{ (r.category or r.importance).replace('_', ' ') if op.engine == 'v2' else r.importance.replace('_', ' ') }}</span></td>
+            <td><span class="fit-status {{ r.status }}">{{ status_label.get(r.status, r.status) }}</span>
+              {% if r.verified %}<span class="tag">verified</span>{% endif %}</td>
+            <td>
+              {% if r.resume_evidence %}
+                <ul class="fit-evidence">{% for e in r.resume_evidence %}<li>{{ e }}</li>{% endfor %}</ul>
+              {% endif %}
+              {% if r.explanation %}<p class="muted small">{{ r.explanation }}</p>{% endif %}
+              {% if r.relation %}<p class="muted small">Match: {{ r.relation }}</p>{% endif %}
+              {% if r.clarification_question %}<p class="fit-question">Q: {{ r.clarification_question }}</p>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if op.clarification_questions %}
+    <form class="fit-clarify" data-op="{{ op.id }}">
+      <p class="muted small">Answering these re-runs the assessment with your answers folded in.
+        Your resume text is not changed; answers are kept separately.</p>
+      {% for q in op.clarification_questions %}
+        <input type="hidden" name="label_{{ loop.index }}" value="{{ q }}">
+        <label>{{ q }}
+          <input type="text" name="q_{{ loop.index }}" autocomplete="off">
+        </label>
+      {% endfor %}
+      <button type="submit" class="btn small">Submit answers and re-assess</button>
+    </form>
+    {% endif %}
+
+    {% if op.verify_pending %}
+      <p class="muted small" data-verify-poll="{{ op.id }}">Checking this one in depth with Flockara. It lands here on its own.</p>
+    {% elif op.can_verify %}
+      <form class="fit-verify" method="post" action="/fit/verify/{{ op.id }}">
+        <button type="submit" class="btn ghost small">Check this one in depth</button>
+        <span class="muted small">Sends this posting and your resume text to Flockara for a Claude check, billed to your own key.</span>
+      </form>
+    {% endif %}
+
+    {% if op.apply_url %}
+      <p><a class="applylink" href="{{ op.apply_url }}" target="_blank" rel="noopener">Open the posting &rarr;</a></p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endif %}

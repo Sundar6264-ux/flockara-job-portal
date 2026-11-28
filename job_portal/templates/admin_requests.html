@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Account Requests{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  {% include "_nav.html" with context %}
+  <div class="topactions">
+    <span class="muted small">{{ session.label }}</span>
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="layout layout-single wide">
+  <section class="content">
+    <h1 class="page-title">Account Requests</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if ok %}<p class="ok">{{ ok }}</p>{% endif %}
+    {% if setup_link %}
+      <p class="ok">One-time set-password link (works once, then expires):<br>
+        <code class="wrap">{{ setup_link }}</code></p>
+    {% endif %}
+
+    {% if not requests %}
+      <p class="muted">No pending requests.</p>
+    {% else %}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Username</th><th>Name</th><th>Email</th><th>Note</th><th>Requested</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for r in requests %}
+            <tr>
+              <td>{{ r.username }}</td>
+              <td>{{ r.label }}</td>
+              <td>{{ r.email }}</td>
+              <td>{{ r.note or '' }}</td>
+              <td>{{ r.created_at | ago }}</td>
+              <td class="row-actions">
+                <form method="post" action="/admin/requests/{{ r.id }}/approve" class="inline-form">
+                  <button type="submit" class="btn primary small">Approve</button>
+                </form>
+                <form method="post" action="/admin/requests/{{ r.id }}/reject" class="inline-form"
+                      onsubmit="return confirm('Reject the request from {{ r.username }}?');">
+                  <button type="submit" class="btn ghost small danger">Reject</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

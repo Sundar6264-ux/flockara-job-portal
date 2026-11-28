@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Fit check - Job Portal{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/fit.css?v={{ asset_v('fit.css') }}">{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  {% include "_nav.html" with context %}
+  <div class="topactions">
+    <span class="muted small">{{ session.label }}{% if session.is_admin %} <span class="pill">admin</span>{% endif %}</span>
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="layout-single wide">
+  <div class="content">
+    <h1 class="page-title">Fit check</h1>
+    <p class="muted">
+      Retrieval finds roles from Job Portal's own corpus with a local index. Assessment then
+      compares one role's stated requirements with evidence in your resume, one requirement at a
+      time, and returns <b>good fit</b>, <b>stretch</b>, <b>needs review</b> or <b>not a fit</b>.
+      This is the same engine, and the same verdict, as the fit chip on the Jobs page: this tab
+      shows its full working. It is separate from the keyword score that orders search results.
+    </p>
+
+    <p class="notice">
+      A phrase your resume does not contain is never treated as proof you lack the experience:
+      a missing requirement is marked "not demonstrated" with a question, not counted against you.
+      This baseline is deliberately cautious and asks rather than guesses: "not a fit" needs a
+      confirmed conflict, never a missing phrase. It is not a qualification decision or an
+      interview prediction.
+      <span id="fit-index-line" class="muted small">
+        {% if index_ready %}Index: {{ "{:,}".format(worker_status.index_count) }} open roles{% if worker_status.index_last_build %}, refreshed {{ worker_status.index_last_build[:16] }}Z{% endif %}.{% else %}Index is building, this is a one-time step.{% endif %}
+        {% if session.is_admin %}<button type="button" id="fit-rebuild" class="link-button">Rebuild</button>{% endif %}
+      </span>
+    </p>
+
+    <section class="card">
+      <h2>Your resume</h2>
+      <div id="fit-resume-slot">
+        {% include "_fit_resume.html" %}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Find roles to check</h2>
+      <form id="fit-search">
+        <textarea id="fit-resume-text" name="resume_text" form="fit-search" hidden></textarea>
+        <label>Keywords (optional)
+          <input type="text" name="keywords" placeholder="backend python payments">
+          <span class="hint">every keyword must appear in the posting; results are ordered by resume overlap</span>
+        </label>
+        <label>How many to retrieve
+          <select name="limit"><option>10</option><option selected>20</option><option>30</option><option>50</option></select>
+        </label>
+        <button type="submit" class="btn primary">Retrieve roles</button>
+      </form>
+    </section>
+
+    <section id="fit-results">
+      {% include "_fit_results.html" %}
+    </section>
+
+    <section class="card">
+      <h2>Your assessments</h2>
+      <div id="fit-history">
+        {% include "_fit_history.html" %}
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-head"><button type="button" id="drawer-close" class="btn ghost small">Close</button></div>
+  <div id="drawer-content"></div>
+</div>
+<div id="scrim" hidden></div>
+
+<script src="/static/fit.js?v={{ asset_v('fit.js') }}" defer></script>
+{% endblock %}

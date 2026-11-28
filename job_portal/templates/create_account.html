@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Request an account{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row() }}
+  <a class="link-quiet" href="/">Sign in</a>
+</header>
+
+<main class="layout layout-single">
+  <section class="content">
+    <h1 class="page-title">Request an account</h1>
+    <p class="muted">An admin reviews every request before it becomes a real account.</p>
+    {% if fk_workspace(request) %}
+    <section class="card notice-card">
+      <p><b>Recommended:</b> create one Flockara account instead. It signs you in to Job Portal and
+        Tailorbird together, and lets you send jobs to Tailorbird.</p>
+      <p><a class="btn primary" href="{{ flockara_origin }}/signup">Create a Flockara account</a></p>
+    </section>
+    <p class="muted small" style="margin-top:.9rem">Or request a Job Portal only account below.</p>
+    {% endif %}
+
+    {% if sent %}
+      <section class="card">
+        <p class="ok">Request received. An admin will review it and email you once it's
+          approved (or if they need anything else).</p>
+        <p class="hint"><a href="/">Back to sign in</a></p>
+      </section>
+    {% else %}
+      <section class="card">
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form method="post" action="/create-account">
+          <label>Choose username
+            <input type="text" name="username" required autofocus value="{{ form_username or '' }}">
+          </label>
+          <label>Display name
+            <input type="text" name="label" placeholder="defaults to username" value="{{ form_label or '' }}">
+          </label>
+          <label>Email
+            <input type="email" name="email" required value="{{ form_email or '' }}">
+          </label>
+          <label>Note <span class="muted small">(optional, why you'd like access)</span>
+            <textarea name="note" rows="3">{{ form_note or '' }}</textarea>
+          </label>
+          <button type="submit" class="btn primary wide">Send request</button>
+        </form>
+      </section>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

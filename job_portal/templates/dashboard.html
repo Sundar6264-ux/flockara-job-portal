@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% from "_brand.html" import brand_row %}
+{% block title %}Job Portal{% endblock %}
+{% block body %}
+<header class="topbar">
+  {{ brand_row(version=version) }}
+  {% include "_nav.html" with context %}
+  <div class="topstats">
+    <span><b>{{ "{:,}".format(facets.open) }}</b> open roles</span>
+    <span><b>{{ "{:,}".format(facets.companies) }}</b> companies</span>
+    {#- Per source counts are operator detail; people searching only need the totals. -#}
+    {% if session.is_admin %}{% for ats, n in facets.by_ats.items() %}<span class="pill">{{ ats }} {{ n }}</span>{% endfor %}{% endif %}
+  </div>
+  <div class="topactions">
+    <span class="muted small" title="Signed in as {{ session.label }}">{{ session.label }}{% if session.is_admin %} <span class="pill">admin</span>{% endif %}</span>
+    <span class="muted small">
+      {% if last_sync %}last sync {{ last_sync['finished_at'] | eastern }}{% else %}never synced{% endif %}
+      {#- Retention/max-age is fixed config, not something that changes
+          run to run - useful context on desktop, but a mobile QA pass
+          measured this whole line wrapping to 3 rows and eating close to
+          a third of the viewport before any content. .sync-detail hides
+          just this clause below 860px, keeping the one thing that
+          actually varies (last sync time) visible everywhere. -#}
+      <span class="sync-detail">&middot; {{ retention_days }}d retention &middot; &le;{{ max_posting_age_days }}d old</span>
+    </span>
+    {% if session.is_admin %}
+    <button type="button" id="refresh-btn" class="btn ghost">Refresh live data</button>
+    {% endif %}
+    <form method="post" action="/logout" class="inline-form">
+      <button type="submit" class="btn ghost small">Sign out</button>
+    </form>
+  </div>
+</header>
+{% if fk_prompt(request, session) %}
+<aside class="notice-strip" role="region" aria-label="Flockara account" style="margin: 8px 16px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;">
+  <span>Use one sign in for Job Portal and Tailorbird. <b>Optional.</b></span>
+  <span><a class="btn ghost small" href="{{ flockara_origin }}/connect?source=jobportal">Create or connect a Flockara account</a> <a class="link-quiet" href="/flockara/banner/dismiss">Not now</a></span>
+</aside>
+{% endif %}
+
+{% if session.is_admin %}<div id="refresh-panel"></div>{% endif %}
+
+<main class="layout">
+  <aside class="sidebar">
+    <form id="filters" autocomplete="off">
+      <section class="card">
+        <h2>Your profile</h2>
+        <div id="resume-slot">
+          {% include "_resume.html" with context %}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Search</h2>
+        <label>Keywords / role
+          <input type="text" name="query" placeholder="staff backend python">
+          <span class="hint">every word must appear, or one that means the same (developer for engineer, k8s for Kubernetes). Use "quotes" for exact words and OR for either word</span>
+        </label>
+        <label class="check"><input type="checkbox" name="title_only" value="1"> Match job title only</label>
+        {% if similar_ok() %}<label class="check"><input type="checkbox" name="similar" value="1" checked> Also show similar job titles (tagged)</label>{% endif %}
+        <label>Location
+          <div class="combo chips-field" id="location-field">
+            <span class="chips" id="location-chips"></span>
+            <input type="text" id="location-input" placeholder="San Francisco, Remote, Germany" autocomplete="off">
+            <ul class="combo-menu" id="location-menu" hidden></ul>
+          </div>
+          <span class="hint">pick as many as you like - a city, region, or "Remote"</span>
+        </label>
+        {#- Not wired via the input's list="..." attribute on purpose - the
+            browser's own <datalist> popup is unstyled and, on at least one
+            real browser, rendered as a jarring light panel next to an
+            otherwise dark page. Kept only as the data source app.js reads
+            from to build a dark-theme-matching dropdown of its own; free
+            typing still works exactly as before either way. -#}
+        <datalist id="location-options">
+          {% for loc in locations %}<option value="{{ loc }}">{% endfor %}
+        </datalist>
+        <label>Country
+          <select name="country">
+            <option value="">Any country</option>
+            {% for name, n in countries %}<option value="{{ name }}">{{ name }} ({{ n }})</option>{% endfor %}
+          </select>
+          <span class="hint">narrow results to one country</span>
+        </label>
+
+        <label class="check"><input type="checkbox" name="hide_seen" value="1"> Hide jobs I already sent to Tailorbird or downloaded</label>
+
+        {#- Work authorization, read from each description by workauth.py. A
+            posting that says nothing is never hidden, so "hide" can only
+            remove roles that state the restriction. -#}
+        <fieldset class="wa-group">
+          <legend>US work authorization</legend>
+          <label>US citizenship or green card
+            <select name="wa_citizen">
+              <option value="">Any</option>
+              <option value="hide">Hide roles that require it</option>
+              <option value="only">Only roles that require it</option>
+            </select>
+          </label>
+          <label>Security clearance
+            <select name="wa_clearance">
+              <option value="">Any</option>
+              <option value="hide">Hide roles that require one</option>
+              <option value="only">Only roles that require one</option>
+            </select>
+          </label>
+          <label>Visa sponsorship, F-1 OPT and STEM OPT
+            <select name="wa_sponsor">
+              <option value="">Any</option>
+              <option value="hide">Hide roles that say no sponsorship</option>
+              <option value="only">Only roles that sponsor or welcome OPT</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" name="wa_everify" value="only"> Only E-Verify employers (needed for STEM OPT)</label>
+          <button type="button" class="btn small wa-preset" id="wa-preset">Set for F-1 OPT / STEM OPT in the US</button>
+          <span class="hint">Read from each job description. A job that says nothing is never hidden.</span>
+        </fieldset>
+      </section>
+
+      {#- Every one of these fields already existed - keywords, location,
+          exclude words/companies, workplace, seniority, pay, posted-within,
+          source & type, sort, limit - just as one long flat stack of cards
+          with nothing distinguishing "the two things you'll set on every
+          search" from "the rest", which read as overwhelming at a glance.
+          Grouping the less-often-touched ones under one native <details>
+          disclosure needs none of the cross-breakpoint override the mobile
+          nav drawer needed (nothing here has to force itself open above one
+          width and closed below another) - it's the same open/closed state
+          at every screen size, which is exactly what <details> already does
+          on its own with zero extra CSS.
+
+          Closed by default (changed 2026-09-07, was open) - Find Jobs sits
+          right below Search now instead of below this whole section, which
+          on a full filter set meant scrolling well past the fold to reach
+          the button that actually runs the search. -#}
+      <details class="card">
+        <summary>Advanced filters</summary>
+        <div class="adv-filters-body">
+          <div class="filter-group">
+            <h3>Exclude</h3>
+            <label>Exclude words
+              <input type="text" name="exclude" placeholder="intern contract sales">
+              <span class="hint">hides postings containing any of these</span>
+            </label>
+            <label>Company contains
+              <input type="text" name="company" placeholder="Stripe">
+            </label>
+            <label>Exclude companies
+              <input type="text" name="exclude_company" placeholder="Acme, Globex">
+              <span class="hint">comma separated</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Workplace</h3>
+            <div class="checks">
+              {% for key, label in [('remote','Remote'), ('hybrid','Hybrid'), ('onsite','On-site'), ('unknown','Not stated')] %}
+              <label class="check"><input type="checkbox" name="workplace" value="{{ key }}">
+                {{ label }} <span class="muted">{{ facets.by_workplace.get(key, 0) }}</span></label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Seniority</h3>
+            <div class="checks two-col">
+              {% for key, label in [('intern','Intern'), ('junior','Junior'), ('mid','Mid'),
+                                    ('senior','Senior'), ('staff','Staff'), ('lead','Lead'),
+                                    ('principal','Principal'), ('manager','Manager'),
+                                    ('director','Director+')] %}
+              <label class="check"><input type="checkbox" name="seniority" value="{{ key }}"> {{ label }}</label>
+              {% endfor %}
+            </div>
+            <span class="hint">read from the job title, not the description</span>
+          </div>
+
+          <div class="filter-group">
+            <h3>Pay</h3>
+            <label>Minimum salary
+              <input type="text" name="min_salary" inputmode="numeric" placeholder="150000">
+              <span class="hint">matches the top of a published range. Only
+                {{ "{:,}".format(facets.with_salary) }} roles publish one, and figures are
+                <b>not</b> currency converted, so a SEK range looks larger than a USD one.</span>
+            </label>
+            <label class="check"><input type="checkbox" name="with_compensation" value="1"> Only roles that publish pay</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Posted</h3>
+            <div class="segmented">
+              {% for value, label in [('3','3d'), ('7','7d'), ('14','14d'), ('30','30d'), ('90','90d'), ('','All')] %}
+              <label><input type="radio" name="posted_within_days" value="{{ value }}" {% if value == '30' %}checked{% endif %}><span>{{ label }}</span></label>
+              {% endfor %}
+            </div>
+            <p class="hint">The store only keeps roles first published in the last
+              {{ max_posting_age_days }} days, so "All" already means "{{ max_posting_age_days }}d or newer".
+            </p>
+          </div>
+
+          <div class="filter-group">
+            <h3>Source &amp; type</h3>
+            <div class="checks">
+              {% for ats, n in facets.by_ats.items() %}
+              <label class="check"><input type="checkbox" name="ats" value="{{ ats }}">
+                {{ ats }} <span class="muted">{{ n }}</span></label>
+              {% endfor %}
+            </div>
+            <label>Employment type
+              <input type="text" name="employment_type" placeholder="FullTime, Intern">
+            </label>
+            <label>Department / team contains
+              <input type="text" name="department" placeholder="Engineering">
+            </label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="include_closed" value="1"> Include closed</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Results</h3>
+            <label>Sort by
+              <select name="sort">
+                <option value="relevance" selected>Relevance</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="salary">Highest pay</option>
+                <option value="company">Company A to Z</option>
+              </select>
+            </label>
+            <label>Max results
+              <select name="limit">
+                <option>100</option><option selected>200</option><option>500</option><option>1000</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <button type="submit" class="btn primary wide">Find jobs</button>
+      <button type="button" class="link-quiet reset-filters" id="clear-filters">Reset filters</button>
+    </form>
+  </aside>
+
+  <section class="content">
+    <div class="actionbar">
+      <div class="selinfo">
+        <label class="check"><input type="checkbox" id="select-all"> Select all</label>
+        <span id="selcount" class="muted">0 selected</span>
+        <span class="muted small">max {{ max_selection }}</span>
+      </div>
+      <div class="exportbox">
+        <input type="text" id="candidate" name="candidate" placeholder="Candidate name" aria-label="Candidate name">
+        <button type="button" id="export-btn" class="btn primary" disabled>Download ZIP</button>
+        {% if fk_queue(request) %}
+        <form method="post" action="/workspace/tailor" id="tailor-selected-form" class="inline-form">
+          <button type="submit" id="tailor-selected-btn" class="btn ghost" disabled title="Send every selected job to Tailorbird in one go">Tailor selected in Tailorbird</button>
+        </form>
+        <script>
+          (function () {
+            var form = document.getElementById('tailor-selected-form'), btn = document.getElementById('tailor-selected-btn');
+            function sync() { var n = document.querySelectorAll('.jobcheck:checked').length; btn.disabled = n === 0; btn.textContent = n ? 'Tailor ' + n + ' selected in Tailorbird' : 'Tailor selected in Tailorbird'; }
+            document.addEventListener('change', function (e) { if (e.target.matches && (e.target.matches('.jobcheck') || e.target.id === 'select-all')) sync(); });
+            document.addEventListener('jp:results', sync);
+            form.addEventListener('submit', function () {
+              form.querySelectorAll('input[name=ids]').forEach(function (i) { i.remove(); });
+              document.querySelectorAll('.jobcheck:checked').forEach(function (c) { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'ids'; h.value = c.value; form.appendChild(h); });
+            });
+            sync();
+          })();
+        </script>
+        {% endif %}
+      </div>
+    </div>
+    <div id="results" class="results">
+      <p class="empty">Loading the newest roles&hellip; Add your resume to rank them by fit.</p>
+    </div>
+  </section>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <button type="button" id="drawer-close" class="btn ghost small">Close</button>
+  </div>
+  <div id="drawer-content"></div>
+</div>
+<div id="scrim" hidden></div>
+{% endblock %}

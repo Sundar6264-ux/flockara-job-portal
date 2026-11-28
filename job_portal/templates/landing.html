@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% from "_brand.html" import mark %}
+{% block title %}Job Portal by Flockara | Stop hunting. Start matching.{% endblock %}
+{% block head %}
+<meta name="description" content="Job Portal sweeps company job boards every day and ranks fresh roles around your resume with private, local smart matching. Less scrolling, better fit applications.">
+<link rel="canonical" href="https://jobs.flockara.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flockara">
+<meta property="og:title" content="Job Portal by Flockara | Stop hunting. Start matching.">
+<meta property="og:description" content="Fresh roles from company boards, ranked around your resume. Less scrolling. Better fit applications. Faster decisions.">
+<meta property="og:url" content="https://jobs.flockara.com/">
+<meta property="og:image" content="https://flockara.com/static/og/flockara-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Portal by Flockara | Stop hunting. Start matching.">
+<meta name="twitter:description" content="Fresh roles from company boards, ranked around your resume. Less scrolling. Better fit applications. Faster decisions.">
+<meta name="twitter:image" content="https://flockara.com/static/og/flockara-og.png">
+{% endblock %}
+{% block body %}
+<div class="fk-page">
+  <a class="fk-skip" href="#main">Skip to content</a>
+  <div id="fk-top" aria-hidden="true"></div>
+
+  <header class="fk-header" id="fk-header">
+    <div class="fk-wrap">
+      <a class="fk-brand" href="/" aria-label="Job Portal home">{{ mark() }}<span>Job Portal</span></a>
+      <a class="fk-by" href="{{ flockara_origin }}/flockara">by Flockara</a>
+      <nav class="fk-nav" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#benefits">Benefits</a>
+        <a href="/help">Help</a>
+      </nav>
+      <a class="fk-btn fk-btn--primary fk-btn--sm fk-header-cta" href="#signin">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="fk-hero" aria-labelledby="jp-title">
+      <div class="fk-wrap jp-hero-grid">
+        <div class="fk-hero-stack">
+          <p class="fk-eyebrow">Your private, intelligent job search</p>
+          <h1 class="fk-h1" id="jp-title">Stop hunting.<br><span class="fk-grad">Start matching.</span></h1>
+          <p class="fk-lede">
+            Fresh roles from {{ "{:,}".format(stats.boards) }} company boards, ranked around your resume.
+            Less scrolling. Better fit applications. Faster decisions.
+          </p>
+          <div class="fk-actions">
+            <a class="fk-btn fk-btn--primary" href="#signin">Find my best matches <span class="fk-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="fk-btn fk-btn--secondary" href="{{ flockara_origin + '/signup?product=jobportal' if flockara_sso else '/create-account' }}">{{ 'Create a Flockara account' if flockara_sso else 'Request access' }}</a>
+          </div>
+          <ul class="fk-points">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>Fresh every day</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>Private resume matching</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>Private matching, no third party AI service</li>
+          </ul>
+        </div>
+
+        <section class="jp-signin fk-rise" id="signin" aria-labelledby="signin-title">
+          <h2 class="fk-h3" id="signin-title">Sign in</h2>
+          {% if notice %}<p class="fk-alert fk-alert--ok" role="status">{{ notice }}</p>{% endif %}
+          {% if error %}<p class="fk-alert fk-alert--error" id="signin-error" role="alert">{{ error }}</p>{% endif %}
+          {% if flockara_sso %}
+          <a class="fk-btn fk-btn--primary fk-btn--block" href="/auth/flockara/start{% if next_url %}?next={{ next_url | urlencode }}{% endif %}">Continue with Flockara</a>
+          <p class="fk-hint" style="margin: 14px 0 6px;">Or use your existing Job Portal login</p>
+          {% endif %}
+          <form method="post" action="/login" class="fk-form" id="signin-form" autocomplete="on">
+            <div class="fk-field">
+              <label for="identifier">Username or email</label>
+              <input class="fk-input" type="text" id="identifier" name="identifier" autocomplete="username"
+                     autocapitalize="none" spellcheck="false" required value="{{ identifier or '' }}"
+                     {% if error %}aria-invalid="true" aria-describedby="signin-error"{% endif %}>
+            </div>
+            <div class="fk-field">
+              <label for="password">Password</label>
+              <div class="fk-pw">
+                <input class="fk-input" type="password" id="password" name="password" autocomplete="current-password" required
+                       {% if error %}aria-invalid="true" aria-describedby="signin-error"{% endif %}>
+                <button type="button" hidden data-pw-toggle aria-controls="password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+            <button type="submit" class="fk-btn {{ 'fk-btn--secondary' if flockara_sso else 'fk-btn--primary' }} fk-btn--block" id="signin-submit">{{ 'Use existing login' if flockara_sso else 'Sign in' }}</button>
+          </form>
+          <p class="fk-hint jp-signin-foot">
+            No account yet? {% if flockara_sso %}<a class="fk-inline" href="{{ flockara_origin }}/signup?product=jobportal">Create a Flockara account</a> to use Job Portal and Tailorbird together. An admin approves new accounts.{% else %}<a class="fk-inline" href="/create-account">Request access</a>. An admin reviews each request before an account is created.{% endif %}
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section class="jp-metrics" aria-label="Job Portal at a glance">
+      <div class="fk-wrap"><dl class="jp-metrics-grid">
+        <div><dt>Open roles</dt><dd>{{ "{:,}".format(stats.open) }}</dd></div>
+        <div><dt>Companies</dt><dd>{{ "{:,}".format(stats.companies) }}</dd></div>
+        <div><dt>Boards swept</dt><dd>{{ "{:,}".format(stats.boards) }}</dd></div>
+        <div><dt>Data freshness</dt><dd class="jp-fresh">{% if stats.last_sync %}<time datetime="{{ stats.last_sync }}">{{ stats.last_sync | updated }}</time>{% else %}Update time unavailable{% endif %}</dd></div>
+      </dl></div>
+    </section>
+
+    <section class="fk-section" id="preview" aria-labelledby="preview-title">
+      <div class="fk-wrap">
+        <div class="fk-head">
+          <p class="fk-eyebrow">A search built for real decisions</p>
+          <h2 class="fk-h2" id="preview-title">Set the filters once. Read the best fits first.</h2>
+          <p class="fk-lede">Search by role, workplace, salary floor and posting age. Every result shows how closely it matches your resume.</p>
+        </div>
+
+        <div class="jp-demo" role="img" aria-label="Example search: senior backend engineer, remote, salary floor 150,000, posted in the last 7 days, with three sample results and match scores. Fictional companies, for illustration only.">
+          <div class="jp-demo-bar">
+            <span class="fk-chip fk-chip--plain">Example</span>
+            <span class="jp-demo-note">Fictional companies, for illustration only</span>
+          </div>
+          <div class="jp-demo-filters" aria-hidden="true">
+            <span class="jp-f jp-f--wide"><small>Role or keyword</small>senior backend engineer</span>
+            <span class="jp-f"><small>Workplace</small>Remote</span>
+            <span class="jp-f"><small>Salary floor</small>$150,000</span>
+            <span class="jp-f"><small>Posted within</small>7 days</span>
+          </div>
+          <ul class="jp-demo-list" aria-hidden="true">
+            <li>
+              <span class="jp-score jp-score--hi">92</span>
+              <span class="jp-job"><b>Senior Backend Engineer</b><span>Northwind Labs</span></span>
+              <span class="jp-meta"><span>Remote, United States</span><span>Posted 1 day ago</span></span>
+            </li>
+            <li>
+              <span class="jp-score jp-score--hi">84</span>
+              <span class="jp-job"><b>Staff Platform Engineer</b><span>Harbor Systems</span></span>
+              <span class="jp-meta"><span>Remote, Canada</span><span>Posted 2 days ago</span></span>
+            </li>
+            <li>
+              <span class="jp-score jp-score--mid">63</span>
+              <span class="jp-job"><b>Backend Developer, Payments</b><span>Brightline Cloud</span></span>
+              <span class="jp-meta"><span>Hybrid, Austin, Texas</span><span>Posted 5 days ago</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fk-section fk-section--alt" id="benefits" aria-labelledby="benefits-title">
+      <div class="fk-wrap">
+        <div class="fk-head">
+          <p class="fk-eyebrow">Built around outcomes</p>
+          <h2 class="fk-h2" id="benefits-title">Less scrolling. Better fit applications.</h2>
+        </div>
+        <ul class="jp-benefits">
+          <li class="fk-card">
+            <span class="fk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 9l6-6 6 6M5 21h14"/></svg></span>
+            <h3 class="fk-h3">Your strongest matches rise first</h3>
+            <p>Upload your resume once and every result is ranked by how closely it matches your resume, with a separate fit check for the roles near the top.</p>
+          </li>
+          <li class="fk-card">
+            <span class="fk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span>
+            <h3 class="fk-h3">Filters designed around real job searches</h3>
+            <p>Remote, hybrid or on site. Seniority, salary floor, posting age, department, and words to exclude.</p>
+          </li>
+          <li class="fk-card">
+            <span class="fk-ico fk-ico--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3 class="fk-h3">Fresh roles with stale listings removed</h3>
+            <p>Boards are swept every day and only roles posted in the last {{ max_posting_age_days }} days are kept. A role disappears {{ retention_days }} days after it leaves its board.</p>
+          </li>
+          <li class="fk-card">
+            <span class="fk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg></span>
+            <h3 class="fk-h3">Shortlist once and export together</h3>
+            <p>Select the roles you like and download a ZIP of the full job descriptions, each with its apply link.</p>
+          </li>
+          <li class="fk-card">
+            <span class="fk-ico fk-ico--violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <h3 class="fk-h3">Private resume matching</h3>
+            <p>Matching runs on Flockara's private server. Your resume is not sent to third party AI services.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fk-footer">
+    <div class="fk-wrap">
+      <div>
+        <a class="fk-brand" href="/" aria-label="Job Portal home">{{ mark() }}<span>Job Portal</span></a>
+        <p>Fresh roles from company boards, ranked around your resume. Reads public applicant tracking endpoints only, and stores descriptions for {{ retention_days }} days without republishing them.</p>
+        <p class="jp-built">Built thoughtfully by Soma Sundar · <a href="https://somasundar.dev" target="_blank" rel="noopener">somasundar.dev</a></p>
+      </div>
+      <ul class="fk-foot-nav" aria-label="Footer">
+        <li><a href="/help">Help</a></li>
+        <li><a href="https://flockara.com/privacy">Privacy</a></li>
+        <li><a href="https://flockara.com/terms">Terms</a></li>
+        <li><a href="https://flockara.com/contact">Contact</a></li>
+        <li><a href="https://flockara.com">Flockara</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+{% endblock %}

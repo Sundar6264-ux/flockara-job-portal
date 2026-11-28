@@ -1,0 +1,22 @@
+{#- The Flockara flamingo mark, inline so it costs no request and takes its
+    colour from the surrounding text colour (a single colour version by
+    construction). One definition, used by every header, so the mark cannot
+    drift between pages. -#}
+{% macro mark(cls="fk-mark") %}<svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><g fill="#1A0A10"><g transform="skewX(-9) translate(3 0)"><path d="M10.5 25V7.5H21.5A2 2 0 0 1 21.5 11.5H15V14.5H20.5A1.9 1.9 0 0 1 20.5 18.3H15V25Z"/></g><circle cx="24.8" cy="8.2" r="1.7"/></g></svg>{% endmacro %}
+
+{#- The product name followed by a quiet "by Flockara" line, at the start of
+    every page's header. Used to be copy pasted per template and had already
+    drifted, so it is one macro. Signature unchanged: every caller passes at
+    most version. -#}
+{% macro brand_row(version=None) %}
+<div class="brand-row">
+  {#- The name links to "/", Job Portal's own home. A signed in visitor lands
+      on /jobs (index() redirects there), a signed out one on the sign in page. -#}
+  <a href="/" class="brand" title="Job Portal home">
+    {{ mark() }}
+    <strong>Job Portal</strong>
+    {% if version %}<span class="muted">v{{ version }}</span>{% endif %}
+  </a>
+  <a href="{{ flockara_origin }}/flockara" class="fk-by">by Flockara</a>
+</div>
+{% endmacro %}

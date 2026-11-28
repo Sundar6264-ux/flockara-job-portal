@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Job Portal{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css?v={{ asset_v('style.css') }}">
+<link rel="icon" href="/favicon.ico?v={{ asset_v('favicon.ico') }}" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v={{ asset_v('favicon.svg') }}">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/jobportal-192.png?v={{ icons_version }}">
+<meta name="apple-mobile-web-app-title" content="Job Portal">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0A0F1C">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+<script src="/static/app.js?v={{ asset_v('app.js') }}" defer></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/service-worker.js");
+  }
+</script>
+</body>
+</html>

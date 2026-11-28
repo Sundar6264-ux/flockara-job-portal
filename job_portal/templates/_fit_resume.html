@@ -1,0 +1,18 @@
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<textarea id="fit-resume-loaded" data-version="{{ version or '' }}" hidden>{{ resume_text or '' }}</textarea>
+{% if resume_text %}
+  <p class="ok">Resume loaded, {{ "{:,}".format(words) }} words. Changing it marks any earlier assessment stale.</p>
+  <p class="muted small">Read as: {{ candidate or 'name not detected' }}</p>
+  <button type="button" class="btn ghost small" id="fit-resume-clear">Remove resume</button>
+{% else %}
+  <p class="hint">Paste or upload the resume to check. The text stays in the page and is stored only
+    when you start an assessment.</p>
+  <div class="resume-inputs">
+    <input type="file" id="fit-resume-file" accept=".txt,.md,.pdf,.docx">
+    <details>
+      <summary>or paste text</summary>
+      <textarea id="fit-resume-paste" rows="8" placeholder="Paste the full resume text here"></textarea>
+    </details>
+    <button type="button" class="btn ghost small" id="fit-resume-load">Load resume</button>
+  </div>
+{% endif %}

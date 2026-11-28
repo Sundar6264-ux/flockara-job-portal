@@ -1,0 +1,31 @@
+{# "Fit for your resume" in the job drawer (engine v2). `fit` is the canonical fit;
+   `ai` its verification state; `fit_state` the account's verification state. #}
+{% if fit %}
+{% set a = ai %}
+{% set done = a and a.status == 'completed' and a.payload %}
+{% set f = a.payload if done else fit %}
+{% set v = f.final if f.final else {"verdict": f.verdict, "reason": f.rationale, "strengths": [], "gaps": [], "conflicts": [], "confidence": ""} %}
+<section class="fitpanel" {% if a and a.status == 'pending' %}data-fit-poll="{{ posting_id }}"{% endif %} aria-live="polite">
+  <h3>Fit for your resume
+    <span class="tag fitv fitv--{{ v.verdict }}">{{ fit_labels.get(v.verdict, v.verdict) }}</span>
+    {% if done %}<span class="tag aiv aiv--done">Verified fit</span>
+    {% elif a and a.status == 'pending' %}<span class="tag aiv aiv--pending">Verifying</span>
+    {% else %}<span class="tag aiv aiv--off">Preliminary fit</span>{% endif %}
+    {% if v.confidence %}<span class="muted small">confidence {{ v.confidence }}</span>{% endif %}
+  </h3>
+  <p>{{ v.reason }}</p>
+  {% if not done and a and a.status in ('off', 'failed') %}
+  <p class="notice small">{{ fit_state_text.get(fit_state or '', 'Verification did not run for this job; the preliminary fit stands.') }}</p>
+  {% endif %}
+  {% set hard = v.conflicts | selectattr('verified') | rejectattr('soft') | list %}
+  {% set short = v.conflicts | selectattr('verified') | selectattr('soft') | list %}
+  {% set possible = v.conflicts | rejectattr('verified') | list %}
+  {% if hard %}<h4>Hard conflicts</h4><ul class="fit-bad">{% for c in hard %}<li>{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+  {% if short %}<h4>Verified shortfalls</h4><ul>{% for c in short %}<li>{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+  {% if possible %}<h4>Possible conflicts (not yet verified)</h4><ul>{% for c in possible %}<li>{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+  {% if v.strengths %}<h4>Shown in your resume</h4><ul>{% for s in v.strengths[:5] %}<li>{{ s.text }}{% if s.evidence and s.evidence[0] %}<br><span class="muted small">"{{ s.evidence[0][:160] }}"</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if v.gaps %}<h4>Important gaps</h4><ul>{% for g in v.gaps[:5] %}<li>{{ g.text }}</li>{% endfor %}</ul>{% endif %}
+  {% if f.preferred_gaps %}<p class="muted small">Nice to have, not shown: {{ f.preferred_gaps[:4] | map(attribute='text') | join('; ') }}</p>{% endif %}
+  <p class="muted small">Not shown means the resume text does not say it, not that you lack it.{% if done %} Verified evidence is checked against your resume before it counts.{% endif %}</p>
+</section>
+{% endif %}
