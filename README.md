@@ -8,18 +8,7 @@ A private job search engine. It reads company job boards directly, keeps every p
 
 ## How it works
 
-```mermaid
-flowchart LR
-    CC[Common Crawl] --> DISC[Find and verify<br/>job boards]
-    DISC --> SYNC[Scheduled sync]
-    API[Seven job board<br/>platforms] --> SYNC
-    SYNC --> DB[(SQLite<br/>with change history)]
-    DB --> FTS[Full-text search]
-    DB --> EMB[Title embeddings<br/>MiniLM on ONNX]
-    FTS --> RANK[Filters and<br/>resume ranking]
-    EMB --> RANK
-    RANK --> UI[Search page<br/>and exports]
-```
+<img src="assets/flow.svg" alt="Common Crawl helps find job boards, a scheduled sync reads seven platforms into SQLite, and full-text search plus title embeddings feed filters, resume ranking and the search page" width="100%">
 
 Sources: Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday and iCIMS.
 
