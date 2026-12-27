@@ -1,14 +1,14 @@
-<img src="assets/banner.svg" alt="Flockara Job Portal: 1.1M+ collected postings, searched by keyword and meaning" width="100%">
+<picture><source media="(max-width: 767px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" alt="Flockara Job Portal: 1.1M+ collected postings, searched by keyword and meaning" width="100%"></picture>
 
 **[Live site](https://jobs.flockara.com)** | [How it works](#how-it-works) | [Engineering notes](#engineering-notes) | [Run it](#run-it)
 
-A private job search engine. It reads company job boards directly, keeps every posting in one database, and ranks them against your resume. It has collected **1.1M+ postings** from about 21,500 boards.
+A private job search engine. It reads company job boards directly, keeps every posting in one database, and ranks them against your resume. It has collected **1.1M+ postings** over time from about 21,500 boards. About 545,000 were open on December 27, 2026.
 
-![Job Portal landing page](assets/landing.png)
+[![Job Portal landing page](assets/landing.png)](https://jobs.flockara.com)
 
 ## How it works
 
-<img src="assets/flow.svg" alt="Common Crawl helps find job boards, a scheduled sync reads seven platforms into SQLite, and full-text search plus title embeddings feed filters, resume ranking and the search page" width="100%">
+<picture><source media="(max-width: 767px)" srcset="assets/flow-mobile.svg"><img src="assets/flow.svg" alt="Common Crawl helps find job boards, a scheduled sync reads seven platforms into SQLite, and full-text search plus title embeddings feed filters, resume ranking and the search page" width="100%"></picture>
 
 Sources: Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday and iCIMS.
 
