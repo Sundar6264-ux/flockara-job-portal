@@ -59,7 +59,7 @@ with an empty index logs a warning until the next successful sync or a manual
 fixed 2026-09-16, live user report).** `persistence.sync_completed_since()`
 required `ok = 1` on the triggering sync run - zero board failures across
 the whole sweep, the same unachievable bar `health.py`'s `_check_sync`
-used to require (fixed the same day - see `CLAUDE.md`'s "Health checks"
+used to require (fixed the same day - see `docs/DEVELOPMENT.md`'s "Health checks"
 section for the full writeup of that bug and why "a few permanently dead
 boards" is normal, not a failure). No `ok = 1` full sweep had finished
 since 2026-09-07, so this trigger silently never fired again despite sync
@@ -257,7 +257,7 @@ contain either word). Six regression tests added to
 `GenericTermFalsePositives`, each verified to fail against the pre-fix
 code and pass against the fix. Verified: the full 44-test backend suite
 and the 25-pair evaluation harness (all release gates) both still pass.
-See `CLAUDE.md`'s "Fit scoring" section for the parallel fix in the main
+See `docs/DEVELOPMENT.md`'s "Fit scoring" section for the parallel fix in the main
 keyword search (`search.py` has its own, separate stopword list and a
 double-counted-bigram fix from the same audit).
 

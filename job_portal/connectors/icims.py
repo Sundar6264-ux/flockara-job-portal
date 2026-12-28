@@ -7,7 +7,7 @@
 
 Verified against two real, currently-live boards (jobs-roomandboard.icims.com,
 careers-quest.icims.com) via a browser's Network tab before writing a line of
-this - see CLAUDE.md's "iCIMS" section for the full story. Every path that
+this - see docs/DEVELOPMENT.md's "iCIMS" section for the full story. Every path that
 looked like it might be a JSON API (`?mode=json`, `/graphql`, ...) returned
 the identical HTML shell; iCIMS is a client-rendered SPA whose real data call
 isn't reachable without a browser to watch it. What IS reachable with a plain
@@ -106,7 +106,7 @@ class IcimsConnector:
             # Best-effort, not exact: this is jobs on page 1 only. A real
             # total isn't exposed anywhere on the list page short of
             # fetching every page, which verify() must never do (see the
-            # authoring guide in CLAUDE.md - "never a full posting
+            # authoring guide in docs/DEVELOPMENT.md - "never a full posting
             # download"). Undercounts whenever there's more than one page.
             job_count=len(links),
         )

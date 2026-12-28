@@ -2,7 +2,7 @@
  "dataset": "flockara.fit_eval",
  "version": "2.1",
  "label_status": "authored_pending_human_review",
- "label_note": "Labels were written by the engineer who built the engine (Claude, 2026-09-22), not by an independent reviewer. Treat every gate result on this set as provisional until a human reviews each label; profiles and postings are fictional.",
+ "label_note": "Labels (2026-09-22) were not written by an independent reviewer. Treat every gate result on this set as provisional until a human reviews each label; profiles and postings are fictional.",
  "profiles": [
   {
    "id": "p_backend",

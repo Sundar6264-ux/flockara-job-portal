@@ -12,7 +12,7 @@ are held). `critical` means "treat this as down" (no successful sync in over
 two days, a run wedged for a day, a quarter of the store gone, disk almost
 full) - `/health` returns HTTP 503 for it so an uptime monitor notices.
 
-Thresholds are module constants, tied to the cron cadence in CLAUDE.md
+Thresholds are module constants, tied to the cron cadence in docs/DEVELOPMENT.md
 ("Scheduling"): sync daily at 06:17, backup every 2 days at 04:00. If that
 schedule changes, change these with it.
 """
@@ -260,7 +260,7 @@ def _check_disk(db_path: Path) -> dict:
 
 def _check_backup(cfg: Config) -> dict:
     # scripts/backup.sh writes rotating copies here; the cron target is
-    # <repo>/backups (see CLAUDE.md "Scheduling"). Overridable for tests via
+    # <repo>/backups (see docs/DEVELOPMENT.md "Scheduling"). Overridable for tests via
     # JOBPORTAL_BACKUP_DIR, otherwise the repo-root default the cron uses.
     backup_dir = cfg.backup_dir
     if not backup_dir.is_dir():

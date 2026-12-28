@@ -147,7 +147,7 @@ def extract_jsonld_jobposting(html: str) -> dict | None:
 
     icims.py and any future ATS that renders plain HTML instead of a JSON
     API (no REST endpoint reachable without a real browser - confirmed for
-    iCIMS and JazzHR both, see CLAUDE.md's "Evaluated and not shipped")
+    iCIMS and JazzHR both, see docs/DEVELOPMENT.md's "Evaluated and not shipped")
     still embeds this: Google for Jobs and similar crawlers require it, so
     it is a stable, designed-for-scraping data channel rather than a
     fragile reverse-engineered one. A page can carry more than one

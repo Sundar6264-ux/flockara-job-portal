@@ -1,5 +1,5 @@
 """One-time backfill for the `postings.countries` column (added 2026-09-07,
-see job_portal/geo.py and CLAUDE.md's "Location is one field, not two").
+see job_portal/geo.py and docs/DEVELOPMENT.md's "Location is one field, not two").
 
 New postings get `countries` for free - models.py's JobPosting.row() computes
 it from `locations` on every sync - but the ~72K rows already in the store

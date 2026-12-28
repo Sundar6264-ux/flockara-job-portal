@@ -40,7 +40,7 @@ The [operations guide](docs/OPERATIONS.md) covers scheduling, accounts and deplo
 
 ## About this repository
 
-This is a public copy of a private repository, published as snapshots with personal data removed. That is why the commit history is short. Built with Claude Code as an implementation partner. I own the requirements, architecture, evaluation and releases.
+This is a public copy of a private repository, published as snapshots with personal data and vendor names removed. That is why the commit history is short. I own the requirements, architecture, evaluation and releases.
 
 ---
 

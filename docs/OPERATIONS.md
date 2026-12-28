@@ -149,5 +149,5 @@ The entire portable state is three things: the SQLite file
 
 ## Documentation
 
-[`CLAUDE.md`](../CLAUDE.md) is the working reference - architecture, schema, every design
+[`DEVELOPMENT.md`](DEVELOPMENT.md) is the working reference - architecture, schema, every design
 decision and its reasoning, and the connector-authoring guide.

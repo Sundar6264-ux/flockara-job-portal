@@ -12,9 +12,9 @@ Box-level infrastructure this app shares with the other Flockara apps (the
 `flockara.com` domain, the Cloudflare Tunnel that serves `jobs.flockara.com`,
 SSH over that tunnel, the iCloud custom-domain email setup, and the
 reboot-autostart cron pattern) is documented once, in
-`/home/sundar/flockara-infra/CLAUDE.md`, rather than copied into each app's
+the private infrastructure notes, rather than copied into each app's
 own file. Tailorbird's own internals are in `/home/sundar/tailorbird-web/
-CLAUDE.md` and the `docs/` directory it indexes.
+DEVELOPMENT.md` and the `docs/` directory it indexes.
 
 ## Scheduling (installed 2026-09-04)
 
@@ -118,7 +118,7 @@ still never calls a model. Details: `job_portal/matching/README.md` and
 `/home/sundar/tailorbird-web/docs/fit-intelligence.md`.
 
 Since 2026-09-22 this runs fit engine v2 (`matching/engine_v2.py`): chips say
-"Preliminary:" (local rules) or "Verified:" (after Flockara's Claude check of the
+"Preliminary:" (local rules) or "Verified:" (after Flockara's LLM check of the
 top five, an opened job, or a job sent to tailoring), results are re-ranked by
 fit when the flag is on, and a status banner says when verification is paused
 (key locked, daily cap, provider down). Anything not verified is offered again
@@ -619,7 +619,7 @@ This dashboard (rebranded "Job Portal" in its own templates for this) is
 now reachable from the open internet at `https://jobs.flockara.com`, via a
 Cloudflare Tunnel running on the same box (`/home/sundar/cloudflared`,
 managed by the same conventions as the other apps - see
-`/home/sundar/flockara-infra/CLAUDE.md` for the tunnel setup and the
+the private infrastructure notes for the tunnel setup and the
 security review done before
 wiring it up: self-serve signup now exists (see "Self-serve signup" below,
 added the same day the security review found its absence), gated behind
@@ -665,7 +665,7 @@ re-implements the password hashing instead of importing it). Sends as
 `config.py`) but authenticates as the real iCloud account
 (`SMTP_USER=smtp-user@example.com`) - same iCloud Custom Email Domain
 setup as tailorbird-web and resume-pipeline, see
-`/home/sundar/flockara-infra/CLAUDE.md` for the DNS/SPF/DKIM/DMARC side of
+the private infrastructure notes for the DNS/SPF/DKIM/DMARC side of
 this, which is shared across all three apps. Display name is `formataddr(("Job Portal -
 Flockara", cfg.smtp_from))`, not a bare address. Emails: request received
 (to the requester, at submission), a **one-time set-password link** (to the
@@ -695,7 +695,7 @@ client does (an explicit IMAP APPEND right after sending), called from
 `send()` itself, best-effort so a transient IMAP hiccup never makes an
 already-delivered email look like it failed. Own copy of the identical fix
 in tailorbird-web's `app/mailer.py` - see
-`/home/sundar/flockara-infra/CLAUDE.md` for the real bug hit while building it (`imaplib.append()` needs the mailbox
+the private infrastructure notes for the real bug hit while building it (`imaplib.append()` needs the mailbox
 name quoted itself, unlike `select()` - the unquoted form silently failed
 every append until caught with a real before/after IMAP count check).
 
@@ -1432,7 +1432,7 @@ Append to that list, never remove from it.
    instead (`base.py::extract_jsonld_jobposting()`). Check for that block
    (view-source or a browser's Network tab, search for
    `application/ld+json`) before writing off an ATS with no discoverable
-   API as unshippable - see CLAUDE.md's "Evaluated and not shipped" for
+   API as unshippable - see DEVELOPMENT.md's "Evaluated and not shipped" for
    why that assumption was wrong once already.
 3. Export `CONNECTOR = YourConnector()` and register it in
    `connectors/__init__.py::CONNECTORS`.

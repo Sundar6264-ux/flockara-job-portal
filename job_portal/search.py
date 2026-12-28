@@ -918,7 +918,7 @@ def _job_coverage(resume_vec: dict[str, float], job_vec: dict[str, float]) -> tu
     Normalizing by the job's norm alone fixes it: coverage of the job's
     vocabulary is unaffected by whatever else the resume also contains, so
     a 13-page resume that truly covers a job's needs scores the same as a
-    1-page resume covering the identical needs - see CLAUDE.md's "Fit
+    1-page resume covering the identical needs - see docs/DEVELOPMENT.md's "Fit
     scoring" section for the numbers from that test.
     """
     if not resume_vec or not job_vec:

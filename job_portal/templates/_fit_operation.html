@@ -110,7 +110,7 @@
     {% elif op.can_verify %}
       <form class="fit-verify" method="post" action="/fit/verify/{{ op.id }}">
         <button type="submit" class="btn ghost small">Check this one in depth</button>
-        <span class="muted small">Sends this posting and your resume text to Flockara for a Claude check, billed to your own key.</span>
+        <span class="muted small">Sends this posting and your resume text to Flockara for an LLM check, billed to your own key.</span>
       </form>
     {% endif %}
 

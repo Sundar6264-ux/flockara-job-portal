@@ -617,8 +617,8 @@ FIT_TERMS = {
     "keywords": ("Keywords (0 to 100)", "How much of this job's wording your resume shares, compared with the other "
                  "results on this page (the closest one is 100). A ranking signal, not a verdict."),
     "preliminary": ("Preliminary fit", "A free, instant read by the fit engine: your resume against the job's "
-                    "requirements, line of work and seniority. Not checked by Claude."),
-    "verified": ("Verified fit", "Claude checked the preliminary fit against your resume and corrected it where "
+                    "requirements, line of work and seniority. Not checked by the model."),
+    "verified": ("Verified fit", "The model checked the preliminary fit against your resume and corrected it where "
                  "needed. Done for the top results of a search and any job you open, charged a few cents to your "
                  "own key, once per job and resume version."),
     "good_fit": ("Good fit", "Most of the stated requirements are shown in your resume, in the same line of work."),

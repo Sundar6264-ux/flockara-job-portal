@@ -9,7 +9,7 @@ created idempotently by `matching.persistence.init_schema()` - not by
 untouched.
 
 Two deliberately separate jobs, following the reference design in
-`/home/sundar/tasks-from-chatgpt-for-claude/job-fit-mvp/`:
+`job-fit-mvp/`:
 
 1. Retrieval (`index`, `retrieval`) - a local SQLite FTS5 index over open
    postings finds a bounded candidate set. FTS retrieves; it never judges fit.

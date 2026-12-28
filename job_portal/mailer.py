@@ -3,7 +3,7 @@ rejected). Same shape as tailorbird-web's app/mailer.py - plain SMTP via
 stdlib smtplib, sent as text plus an HTML alternative for the signature.
 
 Kept as its own copy rather than a shared import: this project's own
-CLAUDE.md rule is that job-portal's dependency graph stays empty of
+docs/DEVELOPMENT.md rule is that job-portal's dependency graph stays empty of
 tailorbird-web, the same reason accounts.py re-implements the password
 hashing instead of importing it.
 """
